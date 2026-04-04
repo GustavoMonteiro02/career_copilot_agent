@@ -1,0 +1,96 @@
+{
+  "profile_core": {
+    "full_name": "",
+    "location": "",
+    "default_language": "en",
+    "language_preference_rule": "Ask the user which language to use, but default to English for most career outputs.",
+    "headline_options": [
+      "Automation Engineer",
+      "AI Engineer"
+    ],
+    "target_roles": [
+      "Automation Engineer",
+      "AI Engineer"
+    ],
+    "markets": [
+      "anywhere"
+    ],
+    "work_models": [
+      "remote",
+      "hybrid",
+      "onsite"
+    ],
+    "salary_strategy": "Ask the company to share the compensation range first and adapt the answer to role scope and responsibilities.",
+    "summary": "This workspace has not been configured yet. Upload your CV, project notes, recruiter threads, and job descriptions first.",
+    "contact": {
+      "email": "",
+      "phone": "",
+      "linkedin": "",
+      "github": ""
+    },
+    "languages": []
+  },
+  "communication_rules": {
+    "tone": [
+      "warm",
+      "human",
+      "respectful"
+    ],
+    "style": [
+      "concise",
+      "personalized",
+      "professional but natural"
+    ],
+    "must_not": [
+      "invent facts",
+      "assume missing details",
+      "send messages automatically without approval"
+    ],
+    "approval_required": true,
+    "include_rationale": true,
+    "include_sources": true,
+    "salary_assertiveness_allowed": true,
+    "certification_usage_rule": "Mention certifications only when relevant to the role or to show sustained learning and commitment."
+  },
+  "job_fit_preferences": {
+    "positive_signals": [
+      "good culture",
+      "transparency",
+      "respect",
+      "empathy",
+      "organization",
+      "technology alignment",
+      "salary fit",
+      "career progression",
+      "growth"
+    ],
+    "negative_signals": [
+      "disorganization",
+      "poor culture",
+      "lack of empathy",
+      "lack of respect",
+      "unclear expectations"
+    ],
+    "weights": {
+      "role_and_technology_alignment": 30,
+      "seniority_alignment": 15,
+      "culture_and_organization": 20,
+      "work_model_and_location": 10,
+      "salary_transparency": 10,
+      "growth_potential": 10,
+      "red_flags_penalty": 5
+    }
+  },
+  "learning_style": {
+    "preferred_order": [
+      "big_picture",
+      "examples",
+      "theory",
+      "step_by_step",
+      "analogies",
+      "qa_scenarios"
+    ],
+    "quiz_only_when_requested": true,
+    "notes": "Prefers big picture first, then examples, then theory, then step-by-step explanations, analogies, and Q&A scenarios."
+  }
+}

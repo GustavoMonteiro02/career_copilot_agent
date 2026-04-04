@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Career Copilot Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div id="authGate" class="auth-gate">
+      <section class="auth-screen active" data-auth-screen="signup">
+        <div class="auth-panel auth-copy">
+          <div class="brand">
+            <div class="brand-mark">GC</div>
+            <div>
+              <h1>Career Copilot</h1>
+              <p>Your personal career agent for grounded applications, recruiter replies, study help, and reusable knowledge.</p>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="onboarding-highlight">
+              <h3>What the app does</h3>
+              <ul class="list-block">
+                <li>Analyzes job fit against your stored profile and projects.</li>
+                <li>Drafts recruiter replies and short cover letters with rationale and sources.</li>
+                <li>Lets you ingest CVs, recruiter threads, project notes, and study material.</li>
+                <li>Each signed-in user gets an isolated workspace with their own profile data, knowledge base, drafts, and presets.</li>
+                <li>Supports presets, approvals, source previews, and observability.</li>
+              </ul>
+            </div>
+            <div class="onboarding-highlight">
+              <h3>Recommended setup order</h3>
+              <ol class="list-block">
+                <li>Sign up and log in.</li>
+                <li>Ingest your CV, project notes, recruiter threads, and target job descriptions.</li>
+                <li>Create presets only after your core data is in place.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <div class="auth-panel">
+          <div class="auth-header">
+            <h2>Create your account</h2>
+            <p>Sign up first. After that, you can log in and start building your knowledge base.</p>
+          </div>
+          <form id="signupForm" class="stack auth-form">
+            <label>
+              Username
+              <input id="signupUsername" type="text" placeholder="Choose a username" />
+            </label>
+            <label>
+              Email
+              <input id="signupEmail" type="email" placeholder="you@example.com" />
+            </label>
+            <label>
+              Display name
+              <input id="signupDisplayName" type="text" placeholder="How your name should appear" />
+            </label>
+            <label>
+              Password
+              <input id="signupPassword" type="password" placeholder="At least 8 characters" />
+            </label>
+            <button type="submit">Sign up</button>
+          </form>
+          <p class="muted small-note">Already have an account?</p>
+          <button type="button" id="goToLogin" class="secondary auth-switch">Go to log in</button>
+        </div>
+      </section>
+
+      <section class="auth-screen" data-auth-screen="login">
+        <div class="auth-panel auth-copy">
+          <div class="brand">
+            <div class="brand-mark">GC</div>
+            <div>
+              <h1>Welcome back</h1>
+              <p>Log in to continue using your profile, knowledge base, presets, and draft workflows.</p>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="onboarding-highlight">
+              <h3>Start here after login</h3>
+              <ul class="list-block">
+                <li>Open <strong>Knowledge &amp; Ingestion</strong> and add your source material first.</li>
+                <li>Then create presets for job fit, recruiter replies, cover letters, or study mode.</li>
+                <li>Use the dashboard to check provider status and profile readiness.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="auth-panel">
+          <div class="auth-header">
+            <h2>Log in</h2>
+            <p>Use your account credentials to unlock the protected workspace.</p>
+          </div>
+          <form id="loginForm" class="stack auth-form">
+            <label>
+              Username or email
+              <input id="loginIdentifier" type="text" placeholder="Username or email" />
+            </label>
+            <label>
+              Password
+              <input id="loginPassword" type="password" placeholder="Your password" />
+            </label>
+            <button type="submit">Log in</button>
+          </form>
+          <p class="muted small-note">Need an account first?</p>
+          <button type="button" id="goToSignup" class="secondary auth-switch">Go to sign up</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="appShell" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">GC</div>
+          <div>
+            <h1>Career Copilot</h1>
+            <p>Frontend for profile, writing, study, ingestion, presets, and approval workflows.</p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs">
+          <button class="nav-tab active" data-tab="dashboard">Dashboard</button>
+          <button class="nav-tab" data-tab="job-fit">Job Fit</button>
+          <button class="nav-tab" data-tab="recruiter">Recruiter Reply</button>
+          <button class="nav-tab" data-tab="cover-letter">Cover Letter</button>
+          <button class="nav-tab" data-tab="study">Study</button>
+          <button class="nav-tab" data-tab="knowledge">Knowledge & Ingestion</button>
+          <button class="nav-tab" data-tab="drafts">Drafts & Approvals</button>
+          <button class="nav-tab" data-tab="profile">Profile & Options</button>
+          <button id="adminNavTab" class="nav-tab hidden" data-tab="admin">Admin</button>
+        </nav>
+        <div class="sidebar-card compact">
+          <h3>Session</h3>
+          <div id="authStatus" class="status-grid"></div>
+          <div class="table-actions">
+            <button type="button" id="logoutButton" class="secondary">Log out</button>
+          </div>
+          <p class="muted small-note">Use your account session for normal access. The optional service token below is only for advanced admin or API workflows.</p>
+        </div>
+
+        <div class="sidebar-card compact">
+          <h3>Workspace options</h3>
+          <label>
+            API base URL
+            <input id="apiBase" type="text" placeholder="http://127.0.0.1:8000" />
+          </label>
+          <label>
+            Default language
+            <select id="globalLanguage">
+              <option value="en">English</option>
+              <option value="pt">Portuguese</option>
+            </select>
+          </label>
+          <label>
+            Profile mode
+            <select id="globalProfileMode"></select>
+          </label>
+          <button id="saveLocalSettings" class="secondary">Save local settings</button>
+          <p class="muted small-note">These settings apply to your own workspace. Global provider controls and admin-only options live in the separate Admin page.</p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <h2 id="pageTitle">Dashboard</h2>
+            <p id="pageSubtitle">Monitor providers and launch the main agent workflows.</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="refreshStatus" class="secondary">Refresh current page</button>
+          </div>
+        </header>
+
+        <section id="banner" class="banner hidden"></section>
+
+        <section class="panel active" data-panel="dashboard">
+          <div class="grid two-up">
+            <article class="card">
+              <h3>Provider status</h3>
+              <div id="providerStatus" class="status-grid"></div>
+            </article>
+            <article class="card">
+              <h3>Quick profile snapshot</h3>
+              <div id="profileSummary" class="stack"></div>
+            </article>
+            <article class="card">
+              <h3>Feature overview</h3>
+              <ul class="list-block">
+                <li>Job-fit analysis with score, matched evidence, and gaps.</li>
+                <li>Recruiter replies and cover letters grounded in your stored data.</li>
+                <li>Study mode with big-picture, examples, theory, and step-by-step explanations.</li>
+                <li>Knowledge ingestion, presets, approvals, and isolated user workspaces.</li>
+              </ul>
+            </article>
+          </div>
+          <article class="card onboarding-card">
+            <h3>Recommended first steps</h3>
+            <div id="onboardingChecklist" class="stack"></div>
+          </article>
+
+          <div class="grid four-up">
+            <article class="card metric-card">
+              <span class="label">Headlines</span>
+              <strong id="metricHeadlines">-</strong>
+            </article>
+            <article class="card metric-card">
+              <span class="label">Experiences</span>
+              <strong id="metricExperiences">-</strong>
+            </article>
+            <article class="card metric-card">
+              <span class="label">Project highlights</span>
+              <strong id="metricProjects">-</strong>
+            </article>
+            <article class="card metric-card">
+              <span class="label">Drafts pending</span>
+              <strong id="metricDrafts">-</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="job-fit">
+          <div class="card">
+            <div class="preset-bar">
+              <label>
+                Preset
+                <select id="jobFitPresetSelect"></select>
+              </label>
+              <div class="table-actions">
+                <button type="button" id="applyJobFitPreset" class="secondary">Apply preset</button>
+                <button type="button" id="saveJobFitPreset" class="secondary">Save current as preset</button>
+              </div>
+            </div>
+            <p class="muted small-note preset-hint">Best results come after you ingest your core documents first and then save your favorite setups as presets.</p>
+            <form id="jobFitForm" class="stack">
+              <div class="grid two-up">
+                <label>
+                  Job title
+                  <input name="job_title" type="text" required />
+                </label>
+                <label>
+                  Company
+                  <input name="company" type="text" />
+                </label>
+              </div>
+              <label>
+                Job description
+                <textarea name="description" rows="10" required></textarea>
+              </label>
+              <button type="submit">Analyze job fit</button>
+            </form>
+          </div>
+          <div id="jobFitResult"></div>
+        </section>
+
+        <section class="panel" data-panel="recruiter">
+          <div class="card">
+            <div class="preset-bar">
+              <label>
+                Preset
+                <select id="recruiterPresetSelect"></select>
+              </label>
+              <div class="table-actions">
+                <button type="button" id="applyRecruiterPreset" class="secondary">Apply preset</button>
+                <button type="button" id="saveRecruiterPreset" class="secondary">Save current as preset</button>
+              </div>
+            </div>
+            <p class="muted small-note preset-hint">Ingest recruiter threads, your CV, and project notes first. Then save your strongest setups as presets.</p>
+            <div id="recruiterTemplateState" class="template-state muted">No reusable template selected.</div>
+            <form id="recruiterForm" class="stack">
+              <div class="grid two-up">
+                <label>
+                  Job title
+                  <input name="job_title" type="text" />
+                </label>
+                <label>
+                  Company
+                  <input name="company" type="text" />
+                </label>
+              </div>
+              <label>
+                Recruiter message
+                <textarea name="recruiter_message" rows="10" required></textarea>
+              </label>
+              <button type="submit">Generate recruiter reply</button>
+            </form>
+          </div>
+          <div id="recruiterResult"></div>
+        </section>
+
+        <section class="panel" data-panel="cover-letter">
+          <div class="card">
+            <div class="preset-bar">
+              <label>
+                Preset
+                <select id="coverLetterPresetSelect"></select>
+              </label>
+              <div class="table-actions">
+                <button type="button" id="applyCoverLetterPreset" class="secondary">Apply preset</button>
+                <button type="button" id="saveCoverLetterPreset" class="secondary">Save current as preset</button>
+              </div>
+            </div>
+            <p class="muted small-note preset-hint">Presets work best once the system already knows your source material and preferred structure.</p>
+            <div id="coverLetterTemplateState" class="template-state muted">No reusable template selected.</div>
+            <form id="coverLetterForm" class="stack">
+              <div class="grid two-up">
+                <label>
+                  Job title
+                  <input name="job_title" type="text" required />
+                </label>
+                <label>
+                  Company
+                  <input name="company" type="text" required />
+                </label>
+              </div>
+              <label>
+                Job description
+                <textarea name="description" rows="10" required></textarea>
+              </label>
+              <button type="submit">Generate cover letter</button>
+            </form>
+          </div>
+          <div id="coverLetterResult"></div>
+        </section>
+
+        <section class="panel" data-panel="study">
+          <div class="card">
+            <div class="preset-bar">
+              <label>
+                Preset
+                <select id="studyPresetSelect"></select>
+              </label>
+              <div class="table-actions">
+                <button type="button" id="applyStudyPreset" class="secondary">Apply preset</button>
+                <button type="button" id="saveStudyPreset" class="secondary">Save current as preset</button>
+              </div>
+            </div>
+            <p class="muted small-note preset-hint">Study presets are useful after you add your notes or recurring topics.</p>
+            <form id="studyForm" class="stack">
+              <label>
+                Topic
+                <input name="topic" type="text" required placeholder="e.g. RAG vs fine-tuning for AI agents" />
+              </label>
+              <label class="checkbox-row">
+                <input name="include_quiz" type="checkbox" />
+                Include quiz
+              </label>
+              <button type="submit">Explain topic</button>
+            </form>
+          </div>
+          <div id="studyResult"></div>
+        </section>
+
+        <section class="panel" data-panel="knowledge">
+          <article class="card onboarding-card">
+            <h3>Start here: ingest data first</h3>
+            <p class="muted">Before creating presets, add the documents that make the agent useful: your CV, project notes, recruiter conversations, and target job descriptions.</p>
+            <ul class="list-block">
+              <li>Use <strong>CV upload</strong> for your resume versions.</li>
+              <li>Paste recruiter threads and job descriptions so writing outputs stay grounded.</li>
+              <li>Add project notes and study notes to improve explanation and interview support.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Ingestion shortcuts</h3>
+            <div class="shortcut-grid">
+              <button type="button" class="secondary shortcut-btn" data-shortcut="recruiter_thread" data-target="text">Recruiter thread</button>
+              <button type="button" class="secondary shortcut-btn" data-shortcut="job_description" data-target="text">Job description</button>
+              <button type="button" class="secondary shortcut-btn" data-shortcut="project_notes" data-target="text">Project notes</button>
+              <button type="button" class="secondary shortcut-btn" data-shortcut="study_note" data-target="text">Study note</button>
+              <button type="button" class="secondary shortcut-btn" data-shortcut="cv" data-target="upload">CV upload</button>
+            </div>
+          </article>
+          <div class="grid two-up">
+            <article class="card">
+              <h3>Paste knowledge</h3>
+              <form id="ingestTextForm" class="stack">
+                <label>
+                  Label
+                  <input name="label" type="text" required placeholder="e.g. Recruiter thread / dream companies notes" />
+                </label>
+                <div class="grid two-up">
+                  <label>
+                    Source type
+                    <input name="source_type" type="text" value="manual" />
+                  </label>
+                  <label>
+                    Document type
+                    <select name="document_type">
+                      <option value="general_note">General note</option>
+                      <option value="recruiter_thread">Recruiter thread</option>
+                      <option value="job_description">Job description</option>
+                      <option value="project_notes">Project notes</option>
+                      <option value="study_note">Study note</option>
+                      <option value="cv">CV</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="grid two-up">
+                  <label>
+                    Language
+                    <select name="language">
+                      <option value="en">English</option>
+                      <option value="pt">Portuguese</option>
+                    </select>
+                  </label>
+                  <label>
+                    Tags (comma separated)
+                    <input name="tags" type="text" placeholder="recruiters, career, target-companies" />
+                  </label>
+                </div>
+                <label>
+                  Text
+                  <textarea name="text" rows="10" required></textarea>
+                </label>
+                <label class="checkbox-row">
+                  <input name="auto_sync_pinecone" type="checkbox" />
+                  Auto-sync to Pinecone after ingest
+                </label>
+                <button type="submit">Ingest pasted text</button>
+              </form>
+            </article>
+            <article class="card">
+              <h3>Upload file</h3>
+              <form id="ingestUploadForm" class="stack">
+                <label>
+                  File
+                  <input name="file" type="file" required />
+                </label>
+                <div class="grid two-up">
+                  <label>
+                    Source type
+                    <input name="source_type" type="text" value="upload" />
+                  </label>
+                  <label>
+                    Document type
+                    <select name="document_type">
+                      <option value="auto">Auto detect</option>
+                      <option value="cv">CV</option>
+                      <option value="job_description">Job description</option>
+                      <option value="recruiter_thread">Recruiter thread</option>
+                      <option value="project_notes">Project notes</option>
+                      <option value="study_note">Study note</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="grid two-up">
+                  <label>
+                    Language
+                    <select name="language">
+                      <option value="en">English</option>
+                      <option value="pt">Portuguese</option>
+                    </select>
+                  </label>
+                  <label>
+                    Tags (comma separated)
+                    <input name="tags" type="text" placeholder="cv, notes, applications" />
+                  </label>
+                </div>
+                <label class="checkbox-row">
+                  <input name="auto_sync_pinecone" type="checkbox" />
+                  Auto-sync to Pinecone after ingest
+                </label>
+                <button type="submit">Upload and ingest</button>
+              </form>
+            </article>
+          </div>
+          <article class="card">
+            <div class="card-header-row">
+              <h3>Ingested documents</h3>
+              <button id="refreshDocuments" class="secondary">Refresh documents</button>
+            </div>
+            <div id="documentsResult"></div>
+          </article>
+        </section>
+
+        <section class="panel" data-panel="drafts">
+          <article class="card">
+            <div class="card-header-row">
+              <h3>Drafts pending approval</h3>
+              <button id="refreshDrafts" class="secondary">Refresh drafts</button>
+            </div>
+            <div id="draftsResult"></div>
+          </article>
+        </section>
+
+        <section class="panel" data-panel="profile">
+          <div class="grid two-up">
+            <article class="card">
+              <h3>Saved profile</h3>
+              <div id="profileDetails"></div>
+            </article>
+            <article class="card">
+              <h3>Customizable options</h3>
+              <form id="customizationForm" class="stack">
+                <label>
+                  Summary
+                  <textarea name="summary" rows="5"></textarea>
+                </label>
+                <label>
+                  Salary strategy
+                  <textarea name="salary_strategy" rows="4"></textarea>
+                </label>
+                <label>
+                  Default language
+                  <select name="default_language">
+                    <option value="en">English</option>
+                    <option value="pt">Portuguese</option>
+                  </select>
+                </label>
+                <label>
+                  Headline options (one per line)
+                  <textarea name="headline_options" rows="5"></textarea>
+                </label>
+                <label>
+                  Target roles (one per line)
+                  <textarea name="target_roles" rows="5"></textarea>
+                </label>
+                <label>
+                  Markets (comma separated)
+                  <input name="markets" type="text" />
+                </label>
+                <label>
+                  Work models (comma separated)
+                  <input name="work_models" type="text" />
+                </label>
+                <label>
+                  Tone (comma separated)
+                  <input name="tone" type="text" />
+                </label>
+                <label>
+                  Style (comma separated)
+                  <input name="style" type="text" />
+                </label>
+                <label>
+                  Must not rules (one per line)
+                  <textarea name="must_not" rows="4"></textarea>
+                </label>
+                <label>
+                  Certification usage rule
+                  <textarea name="certification_usage_rule" rows="3"></textarea>
+                </label>
+                <label>
+                  Profile modes JSON
+                  <textarea name="profile_modes_json" rows="12" placeholder='[{"key":"senior-rpa-engineer","name":"Senior RPA Engineer",...}]'></textarea>
+                </label>
+                <button type="submit">Save backend customization</button>
+              </form>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="admin">
+          <div class="grid two-up">
+            <article class="card">
+              <div class="table-actions" style="justify-content: space-between; align-items: center;">
+                <h3>Global provider controls</h3>
+                <div class="table-actions">
+                  <button id="refreshAdminPanel" class="secondary" type="button">Refresh admin data</button>
+                  <button id="adminSyncPinecone" type="button">Sync Pinecone</button>
+                </div>
+              </div>
+              <div id="adminProviderStatus" class="status-grid"></div>
+            </article>
+            <article class="card">
+              <h3>Global admin settings</h3>
+              <div id="adminSettingsResult" class="status-grid"></div>
+              <div class="stack" style="margin-top: 1rem;">
+                <label>
+                  Service token (optional)
+                  <input id="apiToken" type="password" placeholder="Optional bearer token for admin/service use" />
+                </label>
+                <label>
+                  Workspace override (admin only)
+                  <input id="globalUserId" type="text" placeholder="Inspect another user's workspace if needed" />
+                </label>
+              </div>
+              <p class="muted small-note">This page is only visible to the configured owner/admin account. Normal users stay inside their own isolated workspace.</p>
+            </article>
+          </div>
+          <div class="grid two-up">
+            <article class="card">
+              <h3>User workspaces</h3>
+              <div id="adminUsersResult"></div>
+            </article>
+            <article class="card">
+              <h3>Stored data-model entities</h3>
+              <div id="dataModelSummary"></div>
+            </article>
+          </div>
+          <div class="grid two-up">
+            <article class="card">
+              <h3>Recent traces</h3>
+              <div id="traceResult"></div>
+            </article>
+            <article class="card">
+              <h3>Recent audit events</h3>
+              <div id="auditResult"></div>
+            </article>
+          </div>
+          <article class="card">
+            <h3>Admin observability metrics</h3>
+            <div id="observabilityMetrics" class="status-grid"></div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

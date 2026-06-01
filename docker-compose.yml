@@ -7,6 +7,16 @@ services:
       - "8000:8000"
     env_file:
       - .env
+<<<<<<< HEAD
     volumes:
       - ./data:/app/data
+=======
+    # Development mount: bind the project into the container so code changes
+    # are visible without rebuilding the image. Keep data directory mounted.
+    volumes:
+      - ./:/app
+      - ./data:/app/data
+    # Override command to run uvicorn with reload inside the container for dev
+    command: ["uvicorn", "app.main:app", "--reload", "--host", "0.0.0.0", "--port", "8000"]
+>>>>>>> origin/Custumize-Prompt_pages
     restart: unless-stopped

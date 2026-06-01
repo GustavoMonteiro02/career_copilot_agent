@@ -1,1 +1,426 @@
+<<<<<<< HEAD
 []
+=======
+[
+  {
+    "id": "cv_summary",
+    "label": "CV summary",
+    "source": "CV",
+    "text": "Software engineer with experience across backend, frontend, mobile, automation, and AI, currently focused on intelligent automation and artificial intelligence. Experienced in designing and automating business processes, collaborating with stakeholders, and leading intelligent automation initiatives and teams. Holds 160+ certifications and postgraduate studies in Programming, Robotics, AI, and Data Analytics.",
+    "tags": [
+      "summary",
+      "profile",
+      "about"
+    ]
+  },
+  {
+    "id": "exp_1",
+    "label": "EPAM Systems - Senior Software Engineer",
+    "source": "CV/LinkedIn",
+    "text": "Designed, developed, and maintained enterprise-grade UiPath automations for Financial SAP business processes. Analyzed requirements, designed, tested, and implemented workflows. Wrote technical documentation. Worked with UiPath, Excel, VB.NET, SAP ERP, and Git. Tech: UiPath, Excel, VB.NET, SAP ERP, Git",
+    "tags": [
+      "epam systems",
+      "senior software engineer",
+      "experience",
+      "uipath",
+      "excel",
+      "vb.net",
+      "sap erp",
+      "git"
+    ]
+  },
+  {
+    "id": "exp_2",
+    "label": "CanAide - RPA Team Lead",
+    "source": "CV/LinkedIn",
+    "text": "Led automation initiatives integrated with health systems and Revenue Cycle Management, including CV for GUI interaction and data extraction and validation. Streamlined Jira task tracking and assignment. Analyzed complexity and prioritized deliverables around business needs. Translated stakeholder requirements into actionable tasks. Designed, implemented, and tested workflows; wrote technical documents. Delivered UiPath training and reviews focused on standards, modular design, and maintainability. Tech: UiPath, Excel, VB.NET, React, HTML, CSS, Git, TypeScript, JavaScript",
+    "tags": [
+      "canaide",
+      "rpa team lead",
+      "experience",
+      "uipath",
+      "excel",
+      "vb.net",
+      "react",
+      "html",
+      "css",
+      "git",
+      "typescript",
+      "javascript"
+    ]
+  },
+  {
+    "id": "exp_3",
+    "label": "CanAide - RPA Developer",
+    "source": "CV/LinkedIn",
+    "text": "Developed automations integrated with health systems, automating Revenue Cycle Management. Supported Jira task creation, estimation, assignment, and prioritization across a scrum team. Collaborated with stakeholders to translate requirements into tasks. Designed, implemented, and tested UiPath workflows and technical documents. Delivered hands-on support on UiPath development, troubleshooting, and standards. Tech: UiPath Platform, Excel, VB.NET, Git, JavaScript",
+    "tags": [
+      "canaide",
+      "rpa developer",
+      "experience",
+      "uipath platform",
+      "excel",
+      "vb.net",
+      "git",
+      "javascript"
+    ]
+  },
+  {
+    "id": "exp_4",
+    "label": "ACIN - Software Developer",
+    "source": "CV/LinkedIn",
+    "text": "Developed cross-platform mobile applications for public-sector and healthcare/logistics use cases. Translated client requirements into actionable tasks. Created and refactored queries to improve retrieval speed and reliability. Built responsive cross-platform mobile applications. Contributed to UI/UX design and deployment workflow automation. Tech: React Native, CSS, GraphQL, Firebase, Git, SQL, Adobe XD",
+    "tags": [
+      "acin",
+      "software developer",
+      "experience",
+      "react native",
+      "css",
+      "graphql",
+      "firebase",
+      "git",
+      "sql",
+      "adobe xd"
+    ]
+  },
+  {
+    "id": "exp_5",
+    "label": "Bring Global - Back-End Developer",
+    "source": "CV/LinkedIn",
+    "text": "Learned microservices, testing, DevOps, and cloud computing while building a banking chatbot proof of concept. Developed a proof of concept for a banking chatbot. Gained hands-on backend experience with microservices and database systems. Built, tested, and deployed cloud solutions in AWS and Azure. Tech: Java, Spring, Maven, SQL, Docker, Kubernetes, AWS, Azure",
+    "tags": [
+      "bring global",
+      "back-end developer",
+      "experience",
+      "java",
+      "spring",
+      "maven",
+      "sql",
+      "docker",
+      "kubernetes",
+      "aws",
+      "azure"
+    ]
+  },
+  {
+    "id": "proj_1",
+    "label": "Banking Chatbot POC",
+    "source": "LinkedIn screenshot + CV",
+    "text": "Proof of concept for a banking chatbot to enhance user interaction through automated financial services such as transaction inquiries and account management.",
+    "tags": [
+      "backend",
+      "microservices",
+      "java",
+      "spring",
+      "banking",
+      "devops"
+    ]
+  },
+  {
+    "id": "proj_2",
+    "label": "AcinGov",
+    "source": "LinkedIn screenshot",
+    "text": "Cross-platform public procurement solution for government entities, enabling real-time updates on announcements and purchases to improve transparency and efficiency.",
+    "tags": [
+      "mobile",
+      "public sector",
+      "frontend",
+      "react native",
+      "sql"
+    ]
+  },
+  {
+    "id": "proj_3",
+    "label": "SESARAM logistics and healthcare app",
+    "source": "LinkedIn screenshot",
+    "text": "Addressed logistical challenges in healthcare and transport, enabling trip scheduling for patients and goods.",
+    "tags": [
+      "healthcare",
+      "logistics",
+      "mobile",
+      "requirements",
+      "uiux"
+    ]
+  },
+  {
+    "id": "proj_4",
+    "label": "RCM automation in health systems",
+    "source": "CV + LinkedIn screenshot",
+    "text": "Automation initiatives integrated with health systems for Revenue Cycle Management workflows.",
+    "tags": [
+      "rpa",
+      "uipath",
+      "health systems",
+      "revenue cycle management"
+    ]
+  },
+  {
+    "id": "proj_5",
+    "label": "RCM CV GUI interaction and validation",
+    "source": "LinkedIn screenshot",
+    "text": "Led a project that included computer vision for GUI interaction and data extraction and validation inside an RCM automation context.",
+    "tags": [
+      "computer vision",
+      "rpa",
+      "validation",
+      "gui automation"
+    ]
+  },
+  {
+    "id": "proj_6",
+    "label": "Intelligent remote-controlled robot",
+    "source": "CV",
+    "text": "Real-time video streaming robot with UDP communication, MaixPy embedded system, Wi-Fi integration, DC motor control, and object recognition.",
+    "tags": [
+      "robotics",
+      "embedded",
+      "python",
+      "computer vision",
+      "udp"
+    ]
+  },
+  {
+    "id": "proj_7",
+    "label": "Laban Movement Analysis classifier",
+    "source": "CV",
+    "text": "Machine learning project using MediaPipe Pose, data pipelines, scikit-learn, and scientific documentation.",
+    "tags": [
+      "machine learning",
+      "mediapipe",
+      "scikit-learn",
+      "classification"
+    ]
+  },
+  {
+    "id": "proj_8",
+    "label": "Prompt Engineering seminar",
+    "source": "CV",
+    "text": "Seminar covering LLMs, prompt strategies, sampling parameters, and role/context prompting.",
+    "tags": [
+      "llm",
+      "prompt engineering",
+      "teaching"
+    ]
+  },
+  {
+    "id": "proj_9",
+    "label": "OpenCV seminar",
+    "source": "CV",
+    "text": "Hands-on OpenCV seminar with practical examples.",
+    "tags": [
+      "opencv",
+      "computer vision",
+      "teaching"
+    ]
+  },
+  {
+    "id": "cert_1",
+    "label": "AI Engineering Specialization",
+    "source": "Certification list",
+    "text": "AI Engineering Specialization from Coursera.",
+    "tags": [
+      "certification",
+      "coursera",
+      "a"
+    ]
+  },
+  {
+    "id": "cert_2",
+    "label": "AI Agents Fundamentals",
+    "source": "Certification list",
+    "text": "AI Agents Fundamentals from Hugging Face.",
+    "tags": [
+      "certification",
+      "hugging face",
+      "a"
+    ]
+  },
+  {
+    "id": "cert_3",
+    "label": "AI Agentic Design Patterns with AutoGen",
+    "source": "Certification list",
+    "text": "AI Agentic Design Patterns with AutoGen from DeepLearning.AI.",
+    "tags": [
+      "certification",
+      "deeplearning.ai",
+      "a"
+    ]
+  },
+  {
+    "id": "cert_4",
+    "label": "Build AI Apps with LangChain.js",
+    "source": "Certification list",
+    "text": "Build AI Apps with LangChain.js from Coursera.",
+    "tags": [
+      "certification",
+      "coursera",
+      "a"
+    ]
+  },
+  {
+    "id": "cert_5",
+    "label": "Learn Embeddings and Vector Databases",
+    "source": "Certification list",
+    "text": "Learn Embeddings and Vector Databases from Scrimba.",
+    "tags": [
+      "certification",
+      "scrimba",
+      "a"
+    ]
+  },
+  {
+    "id": "cert_6",
+    "label": "Learn OpenAI's Assistant API",
+    "source": "Certification list",
+    "text": "Learn OpenAI's Assistant API from Scrimba.",
+    "tags": [
+      "certification",
+      "scrimba",
+      "a"
+    ]
+  },
+  {
+    "id": "cert_7",
+    "label": "UiPath Academy Automation Developer Associate Training",
+    "source": "Certification list",
+    "text": "UiPath Academy Automation Developer Associate Training from UiPath.",
+    "tags": [
+      "certification",
+      "uipath",
+      "a"
+    ]
+  },
+  {
+    "id": "cert_8",
+    "label": "UiPath Academy Automation Developer Professional Training",
+    "source": "Certification list",
+    "text": "UiPath Academy Automation Developer Professional Training from UiPath.",
+    "tags": [
+      "certification",
+      "uipath",
+      "a"
+    ]
+  },
+  {
+    "id": "cert_9",
+    "label": "Level I - Python Automation Developer",
+    "source": "Certification list",
+    "text": "Level I - Python Automation Developer from Robocorp.",
+    "tags": [
+      "certification",
+      "robocorp",
+      "a"
+    ]
+  },
+  {
+    "id": "cert_10",
+    "label": "Level II - Python Automation Developer",
+    "source": "Certification list",
+    "text": "Level II - Python Automation Developer from Robocorp.",
+    "tags": [
+      "certification",
+      "robocorp",
+      "a"
+    ]
+  },
+  {
+    "id": "cert_11",
+    "label": "Intro to PyTorch and Neural Networks Course",
+    "source": "Certification list",
+    "text": "Intro to PyTorch and Neural Networks Course from Codecademy.",
+    "tags": [
+      "certification",
+      "codecademy",
+      "b"
+    ]
+  },
+  {
+    "id": "cert_12",
+    "label": "PyTorch for Classification",
+    "source": "Certification list",
+    "text": "PyTorch for Classification from Codecademy.",
+    "tags": [
+      "certification",
+      "codecademy",
+      "b"
+    ]
+  },
+  {
+    "id": "cert_13",
+    "label": "Python Coder",
+    "source": "Certification list",
+    "text": "Python Coder from Kaggle.",
+    "tags": [
+      "certification",
+      "kaggle",
+      "b"
+    ]
+  },
+  {
+    "id": "cert_14",
+    "label": "Data Analysis with Python",
+    "source": "Certification list",
+    "text": "Data Analysis with Python from freeCodeCamp.",
+    "tags": [
+      "certification",
+      "freecodecamp",
+      "b"
+    ]
+  },
+  {
+    "id": "cert_15",
+    "label": "Prompt Design in Vertex AI",
+    "source": "Certification list",
+    "text": "Prompt Design in Vertex AI from Google Cloud Skills Boost.",
+    "tags": [
+      "certification",
+      "google cloud skills boost",
+      "b"
+    ]
+  },
+  {
+    "id": "cert_16",
+    "label": "Reasoning with o1",
+    "source": "Certification list",
+    "text": "Reasoning with o1 from DeepLearning.AI.",
+    "tags": [
+      "certification",
+      "deeplearning.ai",
+      "b"
+    ]
+  },
+  {
+    "id": "cert_17",
+    "label": "Graph Developer - Associate",
+    "source": "Certification list",
+    "text": "Graph Developer - Associate from Apollo GraphQL.",
+    "tags": [
+      "certification",
+      "apollo graphql",
+      "b"
+    ]
+  },
+  {
+    "id": "cert_18",
+    "label": "Meta React Native Specialization",
+    "source": "Certification list",
+    "text": "Meta React Native Specialization from Coursera.",
+    "tags": [
+      "certification",
+      "coursera",
+      "b"
+    ]
+  },
+  {
+    "id": "cert_19",
+    "label": "Master Microservices with Spring Boot and Spring Cloud",
+    "source": "Certification list",
+    "text": "Master Microservices with Spring Boot and Spring Cloud from Udemy.",
+    "tags": [
+      "certification",
+      "udemy",
+      "b"
+    ]
+  }
+]
+>>>>>>> origin/Custumize-Prompt_pages

@@ -156,6 +156,7 @@ Those belong in structured data because they are policy-like and should apply co
 - key certifications
 - writing preferences
 - learning preferences
+<<<<<<< HEAD
 
 ### Not fully implemented yet
 - recruiter conversation memory
@@ -197,6 +198,55 @@ Those belong in structured data because they are policy-like and should apply co
    - extracted chunks
    - embedding status
    - source versioning
+=======
+- **generated outputs** (drafts with approval state)
+- **approval logs** (who approved/rejected what and when)
+- **job descriptions** (parsed and scored for fit analysis)
+- **recruiter conversation memory** (threads and context)
+- **document ingestion** (file metadata and chunks)
+- **multi-document knowledge base** (text and file uploads)
+- **personal story memory segmentation** (project and experience notes)
+
+### Per-User Workspace Storage
+
+All user-generated data now lives in `data/runtime/users/<user_id>/`:
+
+**Workflow Outputs:**
+- `generated_outputs.json` — All generated drafts (job fit, recruiter reply, cover letter, study) with request/response payloads
+- `drafts.json` — Shorter index of pending/approved/rejected drafts
+
+**Knowledge Base:**
+- `user_chunks.json` — Ingested documents with rich metadata (source, type, tags, role_family, language, verified)
+- `job_descriptions.json` — Parsed job postings with metadata for fit analysis
+- `conversation_memory.json` — Recruiter threads and interview context
+- `document_ingestion.json` — File upload history with extraction metadata
+
+**Configuration:**
+- `profile_overrides.json` — User customization (profile modes, preferences, tone rules)
+- `presets.json` — Saved workflow configurations (job fit focus areas, recruiter tone/key_points, cover letter motivation/tone)
+
+**Quality & Compliance:**
+- `approval_log.json` — Approval/rejection decisions with timestamps, rationales, and final versions
+- `feedback.json` — User quality feedback (good/needs_rewrite/too_generic/too_ai_sounding) per workflow result
+- `observability.json` — Recent traces with duration, status, endpoint
+- `audit_log.json` — Structured audit events (who, what, when, why) for compliance
+
+### Seed vs. User Workspaces
+
+**Seed Data** (`data/seed/`):
+- Shared across all users
+- Gustavo's baseline profile, skills, experiences, projects, certifications
+- Pre-loaded knowledge chunks
+- Read-only for consistency
+
+**User Workspaces** (`data/runtime/users/<user_id>/`):
+- Isolated per user
+- User's ingested documents (recruiter threads, project notes, study materials)
+- User's draft history with approval decisions
+- User's presets and customizations
+- User's quality feedback for continuous improvement
+- No cross-user data leakage
+>>>>>>> origin/Custumize-Prompt_pages
 
 ## Recommended Pinecone metadata evolution
 

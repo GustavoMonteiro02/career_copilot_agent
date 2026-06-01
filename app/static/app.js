@@ -100,7 +100,18 @@ async function apiFetch(path, options = {}) {
     let message = `${response.status} ${response.statusText}`;
     try {
       const body = await response.json();
+<<<<<<< HEAD
       message = body.detail || JSON.stringify(body);
+=======
+      const detail = body.detail;
+      if (typeof detail === 'string') {
+        message = detail;
+      } else if (detail !== undefined) {
+        message = JSON.stringify(detail);
+      } else {
+        message = JSON.stringify(body);
+      }
+>>>>>>> origin/Custumize-Prompt_pages
     } catch {}
     throw new Error(message);
   }
@@ -113,6 +124,68 @@ function jsonOptions(payload) {
   return { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) };
 }
 
+<<<<<<< HEAD
+=======
+function handleActionClick(event) {
+  const button = event.target.closest('button[data-action]');
+  if (!button) return;
+  const action = button.dataset.action;
+  if (!action) return;
+  event.preventDefault();
+
+  switch (action) {
+    case 'clear-template':
+      clearTemplateDraft(button.dataset.kind);
+      break;
+    case 'copy-profile':
+      copyToClipboard(buildProfileExport(state.profile), 'Profile JSON copied to clipboard.');
+      break;
+    case 'export-profile':
+      exportProfile();
+      break;
+    case 'copy-latest-result':
+      copyLatestResult(button.dataset.resultKey);
+      break;
+    case 'export-latest-result':
+      exportLatestResult(button.dataset.resultKey);
+      break;
+    case 'save-result-template':
+      saveResultAsTemplate(button.dataset.workflow, button.dataset.resultKey);
+      break;
+    case 'submit-result-feedback':
+      submitResultFeedback(button.dataset.workflow, button.dataset.resultKey, button.dataset.category, button.dataset.targetId);
+      break;
+    case 'copy-draft':
+      copyDraft(button.dataset.draftId);
+      break;
+    case 'export-draft':
+      exportDraft(button.dataset.draftId);
+      break;
+    case 'save-draft-template':
+      saveDraftAsTemplate(button.dataset.draftId);
+      break;
+    case 'approve-draft':
+      approveDraft(button.dataset.draftId);
+      break;
+    case 'reject-draft':
+      rejectDraft(button.dataset.draftId);
+      break;
+    case 'archive-document':
+      archiveDocument(button.dataset.docId);
+      break;
+    case 'restore-document':
+      restoreDocument(button.dataset.docId);
+      break;
+    case 'delete-document':
+      deleteDocument(button.dataset.docId);
+      break;
+    default:
+      break;
+  }
+}
+
+document.addEventListener('click', handleActionClick);
+>>>>>>> origin/Custumize-Prompt_pages
 
 function hasAccess() {
   return Boolean(state.auth?.authenticated);
@@ -318,7 +391,11 @@ function setFormTemplateDraft(kind, templateDraft, label = 'Saved template') {
     form.dataset.templateDraft = templateDraft;
     form.dataset.templateLabel = label || 'Saved template';
     box.className = 'template-state';
+<<<<<<< HEAD
     box.innerHTML = `<strong>Template active:</strong> ${escapeHtml(label || 'Saved template')}<div class="muted">${escapeHtml(templateDraft.slice(0, 180))}${templateDraft.length > 180 ? '…' : ''}</div><div class="table-actions"><button type="button" class="secondary" onclick="clearTemplateDraft('${kind}')">Clear template</button></div>`;
+=======
+    box.innerHTML = `<strong>Template active:</strong> ${escapeHtml(label || 'Saved template')}<div class="muted">${escapeHtml(templateDraft.slice(0, 180))}${templateDraft.length > 180 ? '…' : ''}</div><div class="table-actions"><button type="button" class="secondary" data-action="clear-template" data-kind="${kind}">Clear template</button></div>`;
+>>>>>>> origin/Custumize-Prompt_pages
   } else {
     delete form.dataset.templateDraft;
     delete form.dataset.templateLabel;
@@ -530,7 +607,11 @@ function renderProfileDetails(profile) {
       <h4 class="section-title">Communication rules</h4>
       <div class="inline-tags">${(profile.communication_rules.tone || []).map((item) => `<span>${escapeHtml(item)}</span>`).join('')}</div>
     </div>
+<<<<<<< HEAD
     <div class="result-actions"><button type="button" class="secondary" onclick="copyToClipboard(buildProfileExport(state.profile), 'Profile JSON copied to clipboard.')">Copy JSON</button><button type="button" class="secondary" onclick="exportProfile()">Export JSON file</button></div>
+=======
+    <div class="result-actions"><button type="button" class="secondary" data-action="copy-profile">Copy JSON</button><button type="button" class="secondary" data-action="export-profile">Export JSON file</button></div>
+>>>>>>> origin/Custumize-Prompt_pages
   `;
 
   const form = document.getElementById('customizationForm');
@@ -644,17 +725,30 @@ function sanitizeFilename(value) {
 
 function renderResultActions(config = {}) {
   const actions = [];
+<<<<<<< HEAD
   if (config.copyHandler) actions.push(`<button type="button" class="secondary" onclick="${config.copyHandler}">Copy</button>`);
   if (config.exportHandler) actions.push(`<button type="button" class="secondary" onclick="${config.exportHandler}">Export as file</button>`);
+=======
+  if (config.copyAction) actions.push(`<button type="button" class="secondary" data-action="${config.copyAction}"${config.resultKey ? ` data-result-key="${config.resultKey}"` : ''}>Copy</button>`);
+  if (config.exportAction) actions.push(`<button type="button" class="secondary" data-action="${config.exportAction}"${config.resultKey ? ` data-result-key="${config.resultKey}"` : ''}>Export as file</button>`);
+>>>>>>> origin/Custumize-Prompt_pages
   return actions.length ? `<div class="result-actions">${actions.join('')}</div>` : '';
 }
 
 function renderFeedbackButtons(workflow, resultKey, approval = null) {
   const targetId = approval?.draft_id || (state.latestResults[resultKey]?.meta?.trace_id ?? '');
+<<<<<<< HEAD
   const btn = (label, category) => `<button type="button" class="secondary" onclick="submitResultFeedback('${workflow}', '${resultKey}', '${category}', '${targetId}')">${escapeHtml(label)}</button>`;
   return `
     <section>
       <h4 class="section-title">Feedback</h4>
+=======
+  const btn = (label, category) => `<button type="button" class="secondary" data-action="submit-result-feedback" data-workflow="${workflow}" data-result-key="${resultKey}" data-category="${category}" data-target-id="${targetId}">${escapeHtml(label)}</button>`;
+  return `
+    <section>
+      <h4 class="section-title">Feedback</h4>
+      <p class="muted">Tell the system what worked or what should improve for the next draft.</p>
+>>>>>>> origin/Custumize-Prompt_pages
       <div class="table-actions feedback-actions">
         ${btn('Good', 'good')}
         ${btn('Needs rewrite', 'needs_rewrite')}
@@ -665,12 +759,26 @@ function renderFeedbackButtons(workflow, resultKey, approval = null) {
   `;
 }
 
+<<<<<<< HEAD
+=======
+function renderOptionsSummary(options = {}) {
+  const entries = Object.entries(options).filter(([, value]) => value != null && String(value).trim() !== '');
+  if (!entries.length) return '';
+  return `<section><h4 class="section-title">Request details</h4><div class="kv-grid">${entries.map(([label, value]) => `<div class="kv-item"><div class="key">${escapeHtml(label)}</div><div class="value">${escapeHtml(value)}</div></div>`).join('')}</div></section>`;
+}
+
+>>>>>>> origin/Custumize-Prompt_pages
 function buildJobFitExport(result) {
   return [
     'Career Copilot - Job Fit Analysis',
     `Job title: ${result.job_title || '-'}`,
     `Company: ${result.company || '-'}`,
     `Profile mode: ${result.profile_mode || currentProfileModeLabel()}`,
+<<<<<<< HEAD
+=======
+    `Focus area: ${result.focus_area || '-'}`,
+    `Desired outcome: ${result.desired_outcome || '-'}`,
+>>>>>>> origin/Custumize-Prompt_pages
     `Numeric score: ${result.numeric_score}`,
     `Rating: ${result.rating}`,
     `Recommended action: ${result.recommended_action}`,
@@ -689,9 +797,22 @@ function buildJobFitExport(result) {
 
 function buildWritingExport(kind, result) {
   const missing = result.missing_information || result.follow_up_questions || [];
+<<<<<<< HEAD
   return [
     `Career Copilot - ${kind}`,
     `Profile mode: ${result.profile_mode || currentProfileModeLabel()}`,
+=======
+  const fields = [
+    `Career Copilot - ${kind}`,
+    `Profile mode: ${result.profile_mode || currentProfileModeLabel()}`,
+  ];
+  if (result.tone) fields.push(`Tone: ${result.tone}`);
+  if (result.application_type) fields.push(`Reply type: ${result.application_type}`);
+  if (result.motivation) fields.push(`Motivation: ${result.motivation}`);
+  if (result.key_points) fields.push(`Key points: ${result.key_points}`);
+  return [
+    ...fields,
+>>>>>>> origin/Custumize-Prompt_pages
     '', 'Draft:', result.draft || '-', '', 'Rationale:', result.rationale || '-', '',
     'Evidence map:', ...(result.evidence_map || []).map((item) => `- ${item}`), '',
     `${kind === 'Recruiter Reply' ? 'Follow-up questions' : 'Missing information'}:`, ...missing.map((item) => `- ${item}`), '',
@@ -773,7 +894,14 @@ function exportProfile() {
 }
 
 function renderApprovalBox(approval) {
+<<<<<<< HEAD
   return `<section><h4 class="section-title">Approval status</h4><div class="output-box">Draft ${escapeHtml(approval.draft_id)} is ${escapeHtml(approval.status)}.</div></section>`;
+=======
+  const actions = approval?.status === 'pending_approval'
+    ? `<div class="table-actions feedback-actions"><button type="button" class="success" data-action="approve-draft" data-draft-id="${escapeHtml(approval.draft_id)}">Approve</button><button type="button" class="danger" data-action="reject-draft" data-draft-id="${escapeHtml(approval.draft_id)}">Reject</button></div>`
+    : '';
+  return `<section><h4 class="section-title">Approval status</h4><div class="output-box">Draft ${escapeHtml(approval.draft_id)} is ${escapeHtml(approval.status)}.</div>${actions}</section>`;
+>>>>>>> origin/Custumize-Prompt_pages
 }
 
 function groupPresets(presets = []) {
@@ -804,6 +932,7 @@ async function loadPresets() {
 function collectPresetPayload(kind) {
   if (kind === 'job-fit') {
     const form = document.getElementById('jobFitForm');
+<<<<<<< HEAD
     return { job_title: getFieldValue(form, 'job_title'), company: getFieldValue(form, 'company'), description: getFieldValue(form, 'description'), language: currentLanguage(), profile_mode: currentProfileMode() };
   }
   if (kind === 'recruiter') {
@@ -813,6 +942,17 @@ function collectPresetPayload(kind) {
   if (kind === 'cover-letter') {
     const form = document.getElementById('coverLetterForm');
     return { job_title: getFieldValue(form, 'job_title'), company: getFieldValue(form, 'company'), description: getFieldValue(form, 'description'), language: currentLanguage(), profile_mode: currentProfileMode(), template_draft: getFormTemplateDraft('cover-letter') || undefined };
+=======
+    return { job_title: getFieldValue(form, 'job_title'), company: getFieldValue(form, 'company'), description: getFieldValue(form, 'description'), focus_area: getFieldValue(form, 'focus_area') || null, desired_outcome: getFieldValue(form, 'desired_outcome') || null, language: currentLanguage(), profile_mode: currentProfileMode() };
+  }
+  if (kind === 'recruiter') {
+    const form = document.getElementById('recruiterForm');
+    return { job_title: getFieldValue(form, 'job_title'), company: getFieldValue(form, 'company'), recruiter_message: getFieldValue(form, 'recruiter_message'), tone: getFieldValue(form, 'tone') || null, application_type: getFieldValue(form, 'application_type') || null, key_points: getFieldValue(form, 'key_points') || null, language: currentLanguage(), profile_mode: currentProfileMode(), template_draft: getFormTemplateDraft('recruiter') || undefined };
+  }
+  if (kind === 'cover-letter') {
+    const form = document.getElementById('coverLetterForm');
+    return { job_title: getFieldValue(form, 'job_title'), company: getFieldValue(form, 'company'), description: getFieldValue(form, 'description'), tone: getFieldValue(form, 'tone') || null, motivation: getFieldValue(form, 'motivation') || null, key_points: getFieldValue(form, 'key_points') || null, language: currentLanguage(), profile_mode: currentProfileMode(), template_draft: getFormTemplateDraft('cover-letter') || undefined };
+>>>>>>> origin/Custumize-Prompt_pages
   }
   const form = document.getElementById('studyForm');
   return { topic: form.topic.value, include_quiz: form.include_quiz.checked, language: currentLanguage(), profile_mode: currentProfileMode() };
@@ -826,17 +966,34 @@ function applyPayloadToForm(kind, payload = {}) {
     setFieldValue(form, 'job_title', payload.job_title || '');
     setFieldValue(form, 'company', payload.company || '');
     setFieldValue(form, 'description', payload.description || '');
+<<<<<<< HEAD
+=======
+    setFieldValue(form, 'focus_area', payload.focus_area || '');
+    setFieldValue(form, 'desired_outcome', payload.desired_outcome || '');
+>>>>>>> origin/Custumize-Prompt_pages
   } else if (kind === 'recruiter') {
     const form = document.getElementById('recruiterForm');
     setFieldValue(form, 'job_title', payload.job_title || '');
     setFieldValue(form, 'company', payload.company || '');
     setFieldValue(form, 'recruiter_message', payload.recruiter_message || '');
+<<<<<<< HEAD
+=======
+    setFieldValue(form, 'tone', payload.tone || '');
+    setFieldValue(form, 'application_type', payload.application_type || '');
+    setFieldValue(form, 'key_points', payload.key_points || '');
+>>>>>>> origin/Custumize-Prompt_pages
     setFormTemplateDraft('recruiter', payload.template_draft || '', payload.name || 'Saved template');
   } else if (kind === 'cover-letter') {
     const form = document.getElementById('coverLetterForm');
     setFieldValue(form, 'job_title', payload.job_title || '');
     setFieldValue(form, 'company', payload.company || '');
     setFieldValue(form, 'description', payload.description || '');
+<<<<<<< HEAD
+=======
+    setFieldValue(form, 'tone', payload.tone || '');
+    setFieldValue(form, 'motivation', payload.motivation || '');
+    setFieldValue(form, 'key_points', payload.key_points || '');
+>>>>>>> origin/Custumize-Prompt_pages
     setFormTemplateDraft('cover-letter', payload.template_draft || '', payload.name || 'Saved template');
   } else if (kind === 'study') {
     const form = document.getElementById('studyForm');
@@ -935,6 +1092,10 @@ async function submitResultFeedback(workflow, resultKey, category, targetId) {
       profile_mode: result.profile_mode || currentProfileMode(),
       source_labels: (result.sources_used || []).map((item) => item.label),
     }));
+<<<<<<< HEAD
+=======
+    await loadAllDiagnostics();
+>>>>>>> origin/Custumize-Prompt_pages
     showBanner(`Feedback recorded: ${category}.`, 'success');
   } catch (error) {
     showBanner(`Feedback failed: ${error.message}`, 'error');
@@ -1051,8 +1212,13 @@ async function loadDocuments() {
           </div>
           ${doc.tags.length ? `<div class="inline-tags">${doc.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</div>` : ''}
           <div class="table-actions">
+<<<<<<< HEAD
             ${doc.status === 'archived' ? `<button type="button" class="secondary" onclick="restoreDocument('${doc.document_id}')">Restore</button>` : `<button type="button" class="secondary" onclick="archiveDocument('${doc.document_id}')">Archive</button>`}
             <button type="button" class="danger" onclick="deleteDocument('${doc.document_id}')">Delete</button>
+=======
+            ${doc.status === 'archived' ? `<button type="button" class="secondary" data-action="restore-document" data-doc-id="${doc.document_id}">Restore</button>` : `<button type="button" class="secondary" data-action="archive-document" data-doc-id="${doc.document_id}">Archive</button>`}
+            <button type="button" class="danger" data-action="delete-document" data-doc-id="${doc.document_id}">Delete</button>
+>>>>>>> origin/Custumize-Prompt_pages
           </div>
         </div>
       `).join('')}
@@ -1078,10 +1244,17 @@ async function loadDrafts() {
           <pre>${escapeHtml(draft.output_payload.draft || '')}</pre>
           ${draft.notes ? `<div class="muted">Notes: ${escapeHtml(draft.notes)}</div>` : ''}
           <div class="table-actions">
+<<<<<<< HEAD
             <button type="button" class="secondary" onclick="copyDraft('${draft.id}')">Copy</button>
             <button type="button" class="secondary" onclick="exportDraft('${draft.id}')">Export as file</button>
             <button type="button" class="secondary" onclick="saveDraftAsTemplate('${draft.id}')">Reuse as template</button>
             ${draft.status === 'pending_approval' ? `<button class="success" onclick="approveDraft('${draft.id}')">Approve</button><button class="danger" onclick="rejectDraft('${draft.id}')">Reject</button>` : ''}
+=======
+            <button type="button" class="secondary" data-action="copy-draft" data-draft-id="${draft.id}">Copy</button>
+            <button type="button" class="secondary" data-action="export-draft" data-draft-id="${draft.id}">Export as file</button>
+            <button type="button" class="secondary" data-action="save-draft-template" data-draft-id="${draft.id}">Reuse as template</button>
+            ${draft.status === 'pending_approval' ? `<button class="success" data-action="approve-draft" data-draft-id="${draft.id}">Approve</button><button class="danger" data-action="reject-draft" data-draft-id="${draft.id}">Reject</button>` : ''}
+>>>>>>> origin/Custumize-Prompt_pages
           </div>
         </div>
       `).join('')}
@@ -1135,10 +1308,21 @@ async function handleJobFitSubmit(event) {
   try {
     const jobTitle = getFieldValue(form, 'job_title');
     const company = getFieldValue(form, 'company');
+<<<<<<< HEAD
     const description = getFieldValue(form, 'description');
     const result = await apiFetch('/job-fit/analyze', jsonOptions({ job_title: jobTitle, company: company || null, description, language: currentLanguage(), profile_mode: currentProfileMode() }));
     result.job_title = jobTitle;
     result.company = company || null;
+=======
+    const focusArea = getFieldValue(form, 'focus_area');
+    const desiredOutcome = getFieldValue(form, 'desired_outcome');
+    const description = getFieldValue(form, 'description');
+    const result = await apiFetch('/job-fit/analyze', jsonOptions({ job_title: jobTitle, company: company || null, focus_area: focusArea || null, desired_outcome: desiredOutcome || null, description, language: currentLanguage(), profile_mode: currentProfileMode() }));
+    result.job_title = jobTitle;
+    result.company = company || null;
+    result.focus_area = focusArea || null;
+    result.desired_outcome = desiredOutcome || null;
+>>>>>>> origin/Custumize-Prompt_pages
     result.profile_mode = currentProfileModeLabel();
     state.latestResults.jobFit = result;
     document.getElementById('jobFitResult').innerHTML = `
@@ -1146,6 +1330,10 @@ async function handleJobFitSubmit(event) {
         <h3>Job fit result</h3>
         <div class="result-body">
           ${renderResultActions({ copyHandler: "copyLatestResult('jobFit')", exportHandler: "exportLatestResult('jobFit')" })}
+<<<<<<< HEAD
+=======
+          ${renderOptionsSummary({ 'Focus area': result.focus_area, 'Desired outcome': result.desired_outcome })}
+>>>>>>> origin/Custumize-Prompt_pages
           <div class="kv-grid">
             <div class="kv-item"><div class="key">Numeric score</div><div class="value">${escapeHtml(result.numeric_score)}</div></div>
             <div class="kv-item"><div class="key">Rating</div><div class="value">${escapeHtml(result.rating)}</div></div>
@@ -1167,6 +1355,10 @@ async function handleJobFitSubmit(event) {
         </div>
       </article>
     `;
+<<<<<<< HEAD
+=======
+    showBanner('Job fit analysis complete. Review results and refine the focus or desired outcome as needed.', 'success');
+>>>>>>> origin/Custumize-Prompt_pages
   } catch (error) {
     showBanner(`Job fit analysis failed: ${error.message}`, 'error');
   } finally { reset(); }
@@ -1181,16 +1373,34 @@ async function handleRecruiterSubmit(event) {
     const recruiterMessage = getFieldValue(form, 'recruiter_message');
     const company = getFieldValue(form, 'company');
     const jobTitle = getFieldValue(form, 'job_title');
+<<<<<<< HEAD
     const result = await apiFetch('/writing/recruiter-reply', jsonOptions({ recruiter_message: recruiterMessage, language: currentLanguage(), profile_mode: currentProfileMode(), company: company || null, job_title: jobTitle || null, template_draft: getFormTemplateDraft('recruiter') || null }));
     result.job_title = jobTitle || null;
     result.company = company || null;
+=======
+    const tone = getFieldValue(form, 'tone');
+    const applicationType = getFieldValue(form, 'application_type');
+    const keyPoints = getFieldValue(form, 'key_points');
+    const result = await apiFetch('/writing/recruiter-reply', jsonOptions({ recruiter_message: recruiterMessage, language: currentLanguage(), profile_mode: currentProfileMode(), company: company || null, job_title: jobTitle || null, tone: tone || null, application_type: applicationType || null, key_points: keyPoints || null, template_draft: getFormTemplateDraft('recruiter') || null }));
+    result.job_title = jobTitle || null;
+    result.company = company || null;
+    result.tone = tone || null;
+    result.application_type = applicationType || null;
+    result.key_points = keyPoints || null;
+>>>>>>> origin/Custumize-Prompt_pages
     result.profile_mode = currentProfileModeLabel();
     state.latestResults.recruiter = result;
     document.getElementById('recruiterResult').innerHTML = `
       <article class="card result-card">
         <h3>Recruiter reply draft</h3>
         <div class="result-body">
+<<<<<<< HEAD
           ${renderResultActions({ copyHandler: "copyLatestResult('recruiter')", exportHandler: "exportLatestResult('recruiter')" })}<div class="table-actions"><button type="button" class="secondary" onclick="saveResultAsTemplate('recruiter', 'recruiter')">Reuse as template</button></div>
+=======
+          ${renderResultActions({ copyAction: 'copy-latest-result', exportAction: 'export-latest-result', resultKey: 'recruiter' })}
+          ${renderOptionsSummary({ Tone: result.tone, 'Reply type': result.application_type, 'Key points': result.key_points })}
+          <div class="table-actions"><button type="button" class="secondary" data-action="save-result-template" data-workflow="recruiter" data-result-key="recruiter">Reuse as template</button></div>
+>>>>>>> origin/Custumize-Prompt_pages
           <section><h4 class="section-title">Draft</h4><div class="output-box">${escapeHtml(result.draft)}</div></section>
           <section><h4 class="section-title">Rationale</h4><div class="output-box">${escapeHtml(result.rationale)}</div></section>
           ${renderList('Evidence map', result.evidence_map)}
@@ -1201,6 +1411,10 @@ async function handleRecruiterSubmit(event) {
         </div>
       </article>
     `;
+<<<<<<< HEAD
+=======
+    showBanner('Recruiter reply created. Save the best drafts as templates or approve later in Drafts & Approvals.', 'success');
+>>>>>>> origin/Custumize-Prompt_pages
     await Promise.all([loadDrafts(), loadAllDiagnostics()]);
   } catch (error) {
     showBanner(`Recruiter reply generation failed: ${error.message}`, 'error');
@@ -1216,16 +1430,34 @@ async function handleCoverLetterSubmit(event) {
     const jobTitle = getFieldValue(form, 'job_title');
     const company = getFieldValue(form, 'company');
     const description = getFieldValue(form, 'description');
+<<<<<<< HEAD
     const result = await apiFetch('/writing/cover-letter', jsonOptions({ job_title: jobTitle, company, description, language: currentLanguage(), profile_mode: currentProfileMode(), template_draft: getFormTemplateDraft('cover-letter') || null }));
     result.job_title = jobTitle;
     result.company = company;
+=======
+    const tone = getFieldValue(form, 'tone');
+    const motivation = getFieldValue(form, 'motivation');
+    const keyPoints = getFieldValue(form, 'key_points');
+    const result = await apiFetch('/writing/cover-letter', jsonOptions({ job_title: jobTitle, company, description, language: currentLanguage(), profile_mode: currentProfileMode(), tone: tone || null, motivation: motivation || null, key_points: keyPoints || null, template_draft: getFormTemplateDraft('cover-letter') || null }));
+    result.job_title = jobTitle;
+    result.company = company;
+    result.tone = tone || null;
+    result.motivation = motivation || null;
+    result.key_points = keyPoints || null;
+>>>>>>> origin/Custumize-Prompt_pages
     result.profile_mode = currentProfileModeLabel();
     state.latestResults.coverLetter = result;
     document.getElementById('coverLetterResult').innerHTML = `
       <article class="card result-card">
         <h3>Cover letter draft</h3>
         <div class="result-body">
+<<<<<<< HEAD
           ${renderResultActions({ copyHandler: "copyLatestResult('coverLetter')", exportHandler: "exportLatestResult('coverLetter')" })}<div class="table-actions"><button type="button" class="secondary" onclick="saveResultAsTemplate('cover-letter', 'coverLetter')">Reuse as template</button></div>
+=======
+          ${renderResultActions({ copyAction: 'copy-latest-result', exportAction: 'export-latest-result', resultKey: 'coverLetter' })}
+          ${renderOptionsSummary({ Tone: result.tone, Motivation: result.motivation, 'Key points': result.key_points })}
+          <div class="table-actions"><button type="button" class="secondary" data-action="save-result-template" data-workflow="cover-letter" data-result-key="coverLetter">Reuse as template</button></div>
+>>>>>>> origin/Custumize-Prompt_pages
           <section><h4 class="section-title">Draft</h4><div class="output-box">${escapeHtml(result.draft)}</div></section>
           <section><h4 class="section-title">Rationale</h4><div class="output-box">${escapeHtml(result.rationale)}</div></section>
           ${renderList('Evidence map', result.evidence_map)}
@@ -1236,6 +1468,10 @@ async function handleCoverLetterSubmit(event) {
         </div>
       </article>
     `;
+<<<<<<< HEAD
+=======
+    showBanner('Cover letter generated. You can approve the draft or use it to create a reusable template.', 'success');
+>>>>>>> origin/Custumize-Prompt_pages
     await Promise.all([loadDrafts(), loadAllDiagnostics()]);
   } catch (error) {
     showBanner(`Cover letter generation failed: ${error.message}`, 'error');

@@ -1,5 +1,6 @@
 {
   "profile_core": {
+<<<<<<< HEAD
     "full_name": "",
     "location": "",
     "default_language": "en",
@@ -10,6 +11,19 @@
     ],
     "target_roles": [
       "Automation Engineer",
+=======
+    "full_name": "Gustavo Drumonde Melo Monteiro",
+    "location": "Terceira Island, Portugal",
+    "default_language": "en",
+    "language_preference_rule": "Ask the user which language to use, but default to English for most career outputs.",
+    "headline_options": [
+      "Senior RPA Engineer",
+      "AI Engineer",
+      "RPA & Automation Engineer / Team Lead | Full-Stack Engineer | AI Engineer"
+    ],
+    "target_roles": [
+      "Senior RPA Engineer",
+>>>>>>> origin/Custumize-Prompt_pages
       "AI Engineer"
     ],
     "markets": [
@@ -20,6 +34,7 @@
       "hybrid",
       "onsite"
     ],
+<<<<<<< HEAD
     "salary_strategy": "Ask the company to share the compensation range first and adapt the answer to role scope and responsibilities.",
     "summary": "This workspace has not been configured yet. Upload your CV, project notes, recruiter threads, and job descriptions first.",
     "contact": {
@@ -29,12 +44,45 @@
       "github": ""
     },
     "languages": []
+=======
+    "salary_strategy": "Avoid stating a fixed number first. Say compensation depends on scope, seniority, and responsibilities, and try to get the employer to share the gross range first.",
+    "summary": "Software engineer with experience across backend, frontend, mobile, automation, and AI, currently focused on intelligent automation and artificial intelligence. Experienced in designing and automating business processes, collaborating with stakeholders, and leading intelligent automation initiatives and teams. Holds 160+ certifications and postgraduate studies in Programming, Robotics, AI, and Data Analytics.",
+    "contact": {
+      "email": "devgustavom@gmail.com",
+      "phone": "(+351) 916 148 678",
+      "linkedin": "linkedin.com/in/devgustavom",
+      "github": "github.com/GustavoMonteiro02"
+    },
+    "languages": [
+      {
+        "language": "Portuguese",
+        "level": "Native"
+      },
+      {
+        "language": "English",
+        "level": "Fluent"
+      },
+      {
+        "language": "Spanish",
+        "level": "Intermediate"
+      },
+      {
+        "language": "French",
+        "level": "Basic"
+      }
+    ]
+>>>>>>> origin/Custumize-Prompt_pages
   },
   "communication_rules": {
     "tone": [
       "warm",
       "human",
+<<<<<<< HEAD
       "respectful"
+=======
+      "respectful",
+      "slightly persuasive"
+>>>>>>> origin/Custumize-Prompt_pages
     ],
     "style": [
       "concise",
@@ -44,6 +92,10 @@
     "must_not": [
       "invent facts",
       "assume missing details",
+<<<<<<< HEAD
+=======
+      "overuse certifications when not relevant",
+>>>>>>> origin/Custumize-Prompt_pages
       "send messages automatically without approval"
     ],
     "approval_required": true,
@@ -92,5 +144,405 @@
     ],
     "quiz_only_when_requested": true,
     "notes": "Prefers big picture first, then examples, then theory, then step-by-step explanations, analogies, and Q&A scenarios."
+<<<<<<< HEAD
   }
+=======
+  },
+  "skills": {
+    "automation_rpa": [
+      "UiPath Platform",
+      "UiPath Agentic AI",
+      "API Automation",
+      "CV Automation",
+      "Power Platform",
+      "BPMN",
+      "VB.NET",
+      "Python",
+      "JavaScript",
+      "n8n"
+    ],
+    "ai_ml": [
+      "Prompt Engineering",
+      "Machine Learning",
+      "LangChain",
+      "Vertex AI",
+      "Python",
+      "PyTorch",
+      "Scikit-learn",
+      "Vector Databases",
+      "AI Agents",
+      "OpenCV"
+    ],
+    "data": [
+      "ETL",
+      "SQL",
+      "Apache Spark",
+      "Databricks",
+      "NumPy",
+      "Pandas",
+      "Matplotlib",
+      "Scikit-learn"
+    ],
+    "backend_cloud_devops": [
+      "Java",
+      "SQL",
+      "NoSQL",
+      "AWS",
+      "Azure",
+      "Spring",
+      "Docker",
+      "Kubernetes",
+      "Postman",
+      "Bash/Shell"
+    ],
+    "frontend_mobile": [
+      "JavaScript",
+      "TypeScript",
+      "HTML",
+      "CSS",
+      "React",
+      "React Native",
+      "Firebase",
+      "GraphQL",
+      "Adobe XD",
+      "OutSystems"
+    ],
+    "other": [
+      "Agile/Scrum",
+      "Jira",
+      "Confluence",
+      "Git",
+      "SAP ERP",
+      "Excel"
+    ]
+  },
+  "education": [
+    {
+      "title": "Postgraduation - Data Analytics & Big Data",
+      "institution": "Universidade Europeia",
+      "date_range": "03/2026 - Present"
+    },
+    {
+      "title": "Postgraduation - Programming, Robotics and AI",
+      "institution": "Universidade dos Açores",
+      "date_range": "02/2025 - 08/2025"
+    },
+    {
+      "title": "Full Stack Developer Bootcamp",
+      "institution": "Code For All",
+      "date_range": "05/2022 - 08/2022"
+    },
+    {
+      "title": "12th Grade - Sciences and Technologies",
+      "institution": "Escola Secundária Jerónimo Emiliano de Andrade",
+      "date_range": "2017 - 2022"
+    }
+  ],
+  "experiences": [
+    {
+      "company": "EPAM Systems",
+      "title": "Senior Software Engineer",
+      "date_range": "10/2025 - 03/2026",
+      "summary": "Designed, developed, and maintained enterprise-grade UiPath automations for Financial SAP business processes.",
+      "highlights": [
+        "Analyzed requirements, designed, tested, and implemented workflows.",
+        "Wrote technical documentation.",
+        "Worked with UiPath, Excel, VB.NET, SAP ERP, and Git."
+      ],
+      "tech": [
+        "UiPath",
+        "Excel",
+        "VB.NET",
+        "SAP ERP",
+        "Git"
+      ]
+    },
+    {
+      "company": "CanAide",
+      "title": "RPA Team Lead",
+      "date_range": "04/2024 - 10/2025",
+      "summary": "Led automation initiatives integrated with health systems and Revenue Cycle Management, including CV for GUI interaction and data extraction and validation.",
+      "highlights": [
+        "Streamlined Jira task tracking and assignment.",
+        "Analyzed complexity and prioritized deliverables around business needs.",
+        "Translated stakeholder requirements into actionable tasks.",
+        "Designed, implemented, and tested workflows; wrote technical documents.",
+        "Delivered UiPath training and reviews focused on standards, modular design, and maintainability."
+      ],
+      "tech": [
+        "UiPath",
+        "Excel",
+        "VB.NET",
+        "React",
+        "HTML",
+        "CSS",
+        "Git",
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "company": "CanAide",
+      "title": "RPA Developer",
+      "date_range": "12/2023 - 03/2024",
+      "summary": "Developed automations integrated with health systems, automating Revenue Cycle Management.",
+      "highlights": [
+        "Supported Jira task creation, estimation, assignment, and prioritization across a scrum team.",
+        "Collaborated with stakeholders to translate requirements into tasks.",
+        "Designed, implemented, and tested UiPath workflows and technical documents.",
+        "Delivered hands-on support on UiPath development, troubleshooting, and standards."
+      ],
+      "tech": [
+        "UiPath Platform",
+        "Excel",
+        "VB.NET",
+        "Git",
+        "JavaScript"
+      ]
+    },
+    {
+      "company": "ACIN",
+      "title": "Software Developer",
+      "date_range": "05/2023 - 12/2023",
+      "summary": "Developed cross-platform mobile applications for public-sector and healthcare/logistics use cases.",
+      "highlights": [
+        "Translated client requirements into actionable tasks.",
+        "Created and refactored queries to improve retrieval speed and reliability.",
+        "Built responsive cross-platform mobile applications.",
+        "Contributed to UI/UX design and deployment workflow automation."
+      ],
+      "tech": [
+        "React Native",
+        "CSS",
+        "GraphQL",
+        "Firebase",
+        "Git",
+        "SQL",
+        "Adobe XD"
+      ]
+    },
+    {
+      "company": "Bring Global",
+      "title": "Back-End Developer",
+      "date_range": "09/2022 - 03/2023",
+      "summary": "Learned microservices, testing, DevOps, and cloud computing while building a banking chatbot proof of concept.",
+      "highlights": [
+        "Developed a proof of concept for a banking chatbot.",
+        "Gained hands-on backend experience with microservices and database systems.",
+        "Built, tested, and deployed cloud solutions in AWS and Azure."
+      ],
+      "tech": [
+        "Java",
+        "Spring",
+        "Maven",
+        "SQL",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Azure"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Banking Chatbot POC",
+      "summary": "Proof of concept for a banking chatbot to enhance user interaction through automated financial services such as transaction inquiries and account management.",
+      "evidence_source": "LinkedIn screenshot + CV",
+      "tags": [
+        "backend",
+        "microservices",
+        "java",
+        "spring",
+        "banking",
+        "devops"
+      ]
+    },
+    {
+      "title": "AcinGov",
+      "summary": "Cross-platform public procurement solution for government entities, enabling real-time updates on announcements and purchases to improve transparency and efficiency.",
+      "evidence_source": "LinkedIn screenshot",
+      "tags": [
+        "mobile",
+        "public sector",
+        "frontend",
+        "react native",
+        "sql"
+      ]
+    },
+    {
+      "title": "SESARAM logistics and healthcare app",
+      "summary": "Addressed logistical challenges in healthcare and transport, enabling trip scheduling for patients and goods.",
+      "evidence_source": "LinkedIn screenshot",
+      "tags": [
+        "healthcare",
+        "logistics",
+        "mobile",
+        "requirements",
+        "uiux"
+      ]
+    },
+    {
+      "title": "RCM automation in health systems",
+      "summary": "Automation initiatives integrated with health systems for Revenue Cycle Management workflows.",
+      "evidence_source": "CV + LinkedIn screenshot",
+      "tags": [
+        "rpa",
+        "uipath",
+        "health systems",
+        "revenue cycle management"
+      ]
+    },
+    {
+      "title": "RCM CV GUI interaction and validation",
+      "summary": "Led a project that included computer vision for GUI interaction and data extraction and validation inside an RCM automation context.",
+      "evidence_source": "LinkedIn screenshot",
+      "tags": [
+        "computer vision",
+        "rpa",
+        "validation",
+        "gui automation"
+      ]
+    },
+    {
+      "title": "Intelligent remote-controlled robot",
+      "summary": "Real-time video streaming robot with UDP communication, MaixPy embedded system, Wi-Fi integration, DC motor control, and object recognition.",
+      "evidence_source": "CV",
+      "tags": [
+        "robotics",
+        "embedded",
+        "python",
+        "computer vision",
+        "udp"
+      ]
+    },
+    {
+      "title": "Laban Movement Analysis classifier",
+      "summary": "Machine learning project using MediaPipe Pose, data pipelines, scikit-learn, and scientific documentation.",
+      "evidence_source": "CV",
+      "tags": [
+        "machine learning",
+        "mediapipe",
+        "scikit-learn",
+        "classification"
+      ]
+    },
+    {
+      "title": "Prompt Engineering seminar",
+      "summary": "Seminar covering LLMs, prompt strategies, sampling parameters, and role/context prompting.",
+      "evidence_source": "CV",
+      "tags": [
+        "llm",
+        "prompt engineering",
+        "teaching"
+      ]
+    },
+    {
+      "title": "OpenCV seminar",
+      "summary": "Hands-on OpenCV seminar with practical examples.",
+      "evidence_source": "CV",
+      "tags": [
+        "opencv",
+        "computer vision",
+        "teaching"
+      ]
+    }
+  ],
+  "certification_highlights": [
+    {
+      "name": "AI Engineering Specialization",
+      "institution": "Coursera",
+      "tier": "A"
+    },
+    {
+      "name": "AI Agents Fundamentals",
+      "institution": "Hugging Face",
+      "tier": "A"
+    },
+    {
+      "name": "AI Agentic Design Patterns with AutoGen",
+      "institution": "DeepLearning.AI",
+      "tier": "A"
+    },
+    {
+      "name": "Build AI Apps with LangChain.js",
+      "institution": "Coursera",
+      "tier": "A"
+    },
+    {
+      "name": "Learn Embeddings and Vector Databases",
+      "institution": "Scrimba",
+      "tier": "A"
+    },
+    {
+      "name": "Learn OpenAI's Assistant API",
+      "institution": "Scrimba",
+      "tier": "A"
+    },
+    {
+      "name": "UiPath Academy Automation Developer Associate Training",
+      "institution": "UiPath",
+      "tier": "A"
+    },
+    {
+      "name": "UiPath Academy Automation Developer Professional Training",
+      "institution": "UiPath",
+      "tier": "A"
+    },
+    {
+      "name": "Level I - Python Automation Developer",
+      "institution": "Robocorp",
+      "tier": "A"
+    },
+    {
+      "name": "Level II - Python Automation Developer",
+      "institution": "Robocorp",
+      "tier": "A"
+    },
+    {
+      "name": "Intro to PyTorch and Neural Networks Course",
+      "institution": "Codecademy",
+      "tier": "B"
+    },
+    {
+      "name": "PyTorch for Classification",
+      "institution": "Codecademy",
+      "tier": "B"
+    },
+    {
+      "name": "Python Coder",
+      "institution": "Kaggle",
+      "tier": "B"
+    },
+    {
+      "name": "Data Analysis with Python",
+      "institution": "freeCodeCamp",
+      "tier": "B"
+    },
+    {
+      "name": "Prompt Design in Vertex AI",
+      "institution": "Google Cloud Skills Boost",
+      "tier": "B"
+    },
+    {
+      "name": "Reasoning with o1",
+      "institution": "DeepLearning.AI",
+      "tier": "B"
+    },
+    {
+      "name": "Graph Developer - Associate",
+      "institution": "Apollo GraphQL",
+      "tier": "B"
+    },
+    {
+      "name": "Meta React Native Specialization",
+      "institution": "Coursera",
+      "tier": "B"
+    },
+    {
+      "name": "Master Microservices with Spring Boot and Spring Cloud",
+      "institution": "Udemy",
+      "tier": "B"
+    }
+  ]
+>>>>>>> origin/Custumize-Prompt_pages
 }

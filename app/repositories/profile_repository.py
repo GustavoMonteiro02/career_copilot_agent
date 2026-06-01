@@ -34,9 +34,21 @@ class ProfileRepository:
         self.observability_path = self.user_dir / 'observability.json'
         self.audit_log_path = self.user_dir / 'audit_log.json'
 
+<<<<<<< HEAD
         seed_profile = self._load_json(SEED_DIR / 'profile.json', default=self._default_seed_profile())
         self._base_profile = self._blank_profile_template(seed_profile)
         self._seed_chunks = []
+=======
+        seed_profile = self._load_json(SEED_DIR / 'profile.json')
+        seed_chunks = self._load_json(SEED_DIR / 'source_chunks.json')
+        settings = get_settings()
+        default_user_slug = self._slugify(settings.default_user_id)
+        auth_users = self._load_json(RUNTIME_BASE_DIR / 'auth' / 'users.json', default=[])
+        user_record = next((item for item in auth_users if item.get('user_id') == self.user_id), None)
+        self.use_seed_data = self.user_id == default_user_slug or str((user_record or {}).get('role') or '') == 'owner'
+        self._base_profile = seed_profile if self.use_seed_data else self._blank_profile_template(seed_profile)
+        self._seed_chunks = seed_chunks if self.use_seed_data else []
+>>>>>>> origin/Custumize-Prompt_pages
         self._overrides = self._load_json(self.overrides_path, default={})
         self._runtime_chunks = self._load_json(self.user_chunks_path, default=[])
         self._drafts = self._load_json(self.drafts_path, default=[])
@@ -98,6 +110,7 @@ class ProfileRepository:
         }
 
 
+<<<<<<< HEAD
     def _default_seed_profile(self) -> dict[str, Any]:
         return {
             'profile_core': {
@@ -144,6 +157,8 @@ class ProfileRepository:
             },
         }
 
+=======
+>>>>>>> origin/Custumize-Prompt_pages
     def _blank_profile_template(self, seed_profile: dict[str, Any]) -> dict[str, Any]:
         full_name = self.user_id.replace('-', ' ').title()
         profile_core = dict(seed_profile.get('profile_core', {}))
@@ -156,8 +171,11 @@ class ProfileRepository:
             'work_models': ['remote', 'hybrid', 'onsite'],
             'salary_strategy': 'Ask the company to share the compensation range first and adapt the answer to role scope and responsibilities.',
             'summary': 'This workspace has not been fully configured yet. Ingest your CV, project notes, and job history, then customize your profile.',
+<<<<<<< HEAD
             'contact': {'email': '', 'phone': '', 'linkedin': '', 'github': ''},
             'languages': [],
+=======
+>>>>>>> origin/Custumize-Prompt_pages
         })
         return {
             'profile_core': profile_core,

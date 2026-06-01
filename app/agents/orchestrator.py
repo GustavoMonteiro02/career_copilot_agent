@@ -210,22 +210,15 @@ class CareerCopilotOrchestrator:
     def analyze_job_fit(self, request: JobFitRequest) -> JobFitResponse:
         runtime = self._runtime()
         chunks = self.retriever.search(
-<<<<<<< HEAD
-            query=f"{request.job_title} {request.company or ''} {request.description} {request.profile_mode}",
-=======
             query=f"{request.job_title} {request.company or ''} {request.description} {request.profile_mode} {request.focus_area or ''} {request.desired_outcome or ''}",
->>>>>>> origin/Custumize-Prompt_pages
             top_k=6,
         )
         breakdown = self.scoring.analyze(
             job_title=request.job_title,
             description=request.description,
             profile_mode=request.profile_mode,
-<<<<<<< HEAD
-=======
             focus_area=request.focus_area,
             desired_outcome=request.desired_outcome,
->>>>>>> origin/Custumize-Prompt_pages
         )
         provider = self.llm.provider if self.llm.is_enabled() else None
         model = self.llm.model if self.llm.is_enabled() else None

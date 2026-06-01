@@ -163,11 +163,7 @@ class PineconeRetriever:
             'X-Pinecone-API-Version': PINECONE_API_VERSION,
         }
 
-<<<<<<< HEAD
-    def _request_json(self, url: str, payload: Any | None = None, *, method: str = 'POST') -> dict[str, Any]:
-=======
     def _request_json(self, url: str, payload: dict[str, Any] | None = None, *, method: str = 'POST') -> dict[str, Any]:
->>>>>>> origin/Custumize-Prompt_pages
         data = json.dumps(payload or {}).encode('utf-8') if method != 'GET' else None
         request = urllib.request.Request(url, data=data, headers=self._headers(), method=method)
         try:
@@ -179,28 +175,6 @@ class PineconeRetriever:
             raise PineconeIntegrationError(str(exc)) from exc
         return json.loads(body) if body else {}
 
-<<<<<<< HEAD
-    def _request_text_upsert(self, url: str, records: list[dict[str, Any]]) -> dict[str, Any]:
-        if not self.settings.pinecone_api_key:
-            raise PineconeIntegrationError('Pinecone API key is missing.')
-        body = '\n'.join(json.dumps(record, ensure_ascii=False) for record in records).encode('utf-8')
-        headers = {
-            'Api-Key': self.settings.pinecone_api_key,
-            'Content-Type': 'application/x-ndjson',
-            'X-Pinecone-API-Version': PINECONE_API_VERSION,
-        }
-        request = urllib.request.Request(url, data=body, headers=headers, method='POST')
-        try:
-            with urllib.request.urlopen(request, timeout=60) as response:
-                raw = response.read().decode('utf-8')
-        except urllib.error.HTTPError as exc:
-            raise PineconeIntegrationError(exc.read().decode('utf-8', errors='ignore') or str(exc)) from exc
-        except urllib.error.URLError as exc:
-            raise PineconeIntegrationError(str(exc)) from exc
-        return json.loads(raw) if raw else {}
-
-=======
->>>>>>> origin/Custumize-Prompt_pages
     def _control_plane_base(self) -> str:
         return 'https://api.pinecone.io'
 
@@ -245,15 +219,8 @@ class PineconeRetriever:
             raise PineconeIntegrationError('Pinecone integration is disabled or missing an API key.')
         self._ensure_index()
         records = [self._build_record(chunk) for chunk in self.repository.get_chunks()]
-<<<<<<< HEAD
-        self._request_text_upsert(
-            f"{self._data_plane_base()}/records/namespaces/{urllib.parse.quote(self.settings.pinecone_namespace)}/upsert",
-            records,
-        )
-=======
         payload = {'namespace': self.settings.pinecone_namespace, 'records': records}
         self._request_json(f"{self._data_plane_base()}/records/namespaces/{urllib.parse.quote(self.settings.pinecone_namespace)}/upsert", payload)
->>>>>>> origin/Custumize-Prompt_pages
         return {'index': self.settings.pinecone_index, 'host': self.settings.pinecone_index_host, 'records_upserted': len(records), 'namespace': self.settings.pinecone_namespace}
 
     def search(self, query: str, top_k: int = 5) -> list[RetrievedChunk]:

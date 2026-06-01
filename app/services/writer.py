@@ -85,11 +85,7 @@ class WritingService:
     def generate_recruiter_reply(self, request: RecruiterReplyRequest) -> RecruiterReplyResponse:
         mode = self._resolve_profile_mode(request.profile_mode)
         chunks = self.retriever.search(
-<<<<<<< HEAD
-            query=f"{request.job_title or ''} {request.company or ''} {request.recruiter_message} {request.profile_mode} {' '.join(mode.get('priority_skills', []))}",
-=======
             query=f"{request.job_title or ''} {request.company or ''} {request.recruiter_message} {request.profile_mode} {request.tone or ''} {request.application_type or ''} {request.key_points or ''} {' '.join(mode.get('priority_skills', []))}",
->>>>>>> origin/Custumize-Prompt_pages
             top_k=5,
         )
         msg = request.recruiter_message.lower()
@@ -109,11 +105,8 @@ class WritingService:
             system_prompt = (
                 'You write recruiter replies for Gustavo Monteiro. Use only the provided context. '
                 'Do not invent facts. Keep the tone warm, human, concise, and professional. '
-<<<<<<< HEAD
-=======
                 'Use at least one specific detail from the retrieved context, such as a project name, technology, role focus, or outcome. '
                 'If the role is RPA, UiPath, automation, or AI-related, mention the candidate’s automation delivery and stakeholder collaboration experience. '
->>>>>>> origin/Custumize-Prompt_pages
                 'If compensation is mentioned, do not state a fixed salary expectation first; '
                 'say that compensation depends on role scope, responsibilities, team setup, and total package, and ask for the gross salary range. '
                 'Acknowledge the role if known. Return only the message draft.'
@@ -123,12 +116,9 @@ class WritingService:
                 f"Profile mode: {mode.get('name')}\n"
                 f"Profile mode focus: {mode.get('summary_focus')}\n"
                 f"Priority skills: {', '.join(mode.get('priority_skills', []))}\n"
-<<<<<<< HEAD
-=======
                 f"Tone preference: {request.tone or 'Auto'}\n"
                 f"Reply type: {request.application_type or 'Auto'}\n"
                 f"Key points to mention: {request.key_points or 'None'}\n"
->>>>>>> origin/Custumize-Prompt_pages
                 f"Company: {request.company or 'Unknown'}\n"
                 f"Job title: {request.job_title or 'Unknown'}\n"
                 f"Recruiter message:\n{request.recruiter_message}\n\n"
@@ -152,19 +142,14 @@ class WritingService:
                 role_line += '.'
 
             body_parts = [f"My background spans automation, software engineering, and AI-related work, with emphasis on {mode.get('headline') or request.profile_mode}."]
-<<<<<<< HEAD
-=======
             if request.key_points:
                 body_parts.append(f"Key strengths to highlight: {request.key_points}.")
->>>>>>> origin/Custumize-Prompt_pages
             if wants_salary:
                 body_parts.append('Regarding compensation, it usually depends on the role scope, responsibilities, team setup, and overall package. It would help to understand the gross salary range budgeted for the position.')
             if wants_availability:
                 body_parts.append('I would be glad to continue the conversation and align on the role scope, team context, and expectations.')
             if not wants_salary and not wants_availability:
                 body_parts.append('I would be happy to learn more about the responsibilities, team structure, technology stack, and expected impact.')
-<<<<<<< HEAD
-=======
             if request.application_type:
                 application_type = request.application_type.lower()
                 if application_type == 'follow-up':
@@ -182,7 +167,6 @@ class WritingService:
                     opening = template_greeting or 'Hello, thank you for reaching out.'
                 else:
                     opening = template_greeting or ('Hi, thank you for reaching out.' if request.language.lower().startswith('en') else 'Olá, obrigado pelo contacto.')
->>>>>>> origin/Custumize-Prompt_pages
 
             closing = template_closing or 'Thank you,\nGustavo Monteiro'
             draft = opening + role_line + '\n\n' + ' '.join(body_parts) + '\n\n' + closing
@@ -219,11 +203,7 @@ class WritingService:
     def generate_cover_letter(self, request: CoverLetterRequest) -> CoverLetterResponse:
         mode = self._resolve_profile_mode(request.profile_mode)
         chunks = self.retriever.search(
-<<<<<<< HEAD
-            query=f"{request.job_title} {request.company} {request.description} {request.profile_mode} {' '.join(mode.get('priority_skills', []))}",
-=======
             query=f"{request.job_title} {request.company} {request.description} {request.profile_mode} {request.tone or ''} {request.motivation or ''} {request.key_points or ''} {' '.join(mode.get('priority_skills', []))}",
->>>>>>> origin/Custumize-Prompt_pages
             top_k=6,
         )
         evidence = []
@@ -244,25 +224,18 @@ class WritingService:
             system_prompt = (
                 'You write short, punchy, personalised cover letters for Gustavo Monteiro. '
                 'Use only the provided context and vacancy text. Do not invent facts. '
-<<<<<<< HEAD
-                'Keep it concise, natural, and relevant to the role. Return only the cover letter.'
-=======
                 'Keep it concise, natural, and relevant to the role. '
                 'Reference at least one specific project, technology, or outcome from the retrieved context or the job posting. '
                 'Return only the cover letter.'
->>>>>>> origin/Custumize-Prompt_pages
             )
             user_prompt = (
                 f"Language: {request.language}\n"
                 f"Profile mode: {mode.get('name')}\n"
                 f"Profile mode focus: {mode.get('summary_focus')}\n"
                 f"Priority skills: {', '.join(mode.get('priority_skills', []))}\n"
-<<<<<<< HEAD
-=======
                 f"Tone preference: {request.tone or 'Auto'}\n"
                 f"Motivation / fit note: {request.motivation or 'None'}\n"
                 f"Key points to highlight: {request.key_points or 'None'}\n"
->>>>>>> origin/Custumize-Prompt_pages
                 f"Company: {request.company}\n"
                 f"Job title: {request.job_title}\n"
                 f"Job description:\n{request.description}\n\n"
@@ -278,8 +251,6 @@ class WritingService:
         if not draft:
             template_greeting, template_closing = self._extract_template_parts(request.template_draft)
             default_closing = "Kind regards,\nGustavo Monteiro"
-<<<<<<< HEAD
-=======
             motivation_line = f" I am especially motivated by {request.motivation}." if request.motivation else ''
             key_points_line = f" Key points I want to highlight include: {request.key_points}." if request.key_points else ''
             tone_line = ''
@@ -292,16 +263,11 @@ class WritingService:
                 elif tone == 'professional':
                     tone_line = ' I will keep the tone professional and concise.'
 
->>>>>>> origin/Custumize-Prompt_pages
             draft = (
                 f"{template_greeting or 'Dear Hiring Team,'}\n\n"
                 f"I am writing to express my interest in the {request.job_title} role at {request.company}. "
                 f"My background combines software engineering, intelligent automation, and AI-related work, with hands-on experience across backend, mobile, RPA, and technical delivery. "
-<<<<<<< HEAD
-                f"I am particularly aligned with the {mode.get('headline') or request.profile_mode} angle for this role. "
-=======
                 f"I am particularly aligned with the {mode.get('headline') or request.profile_mode} angle for this role.{tone_line}{motivation_line}{key_points_line} "
->>>>>>> origin/Custumize-Prompt_pages
                 f"I have worked on UiPath-based automation initiatives, stakeholder requirement analysis, technical documentation, and solution quality improvement, while also building broader skills in AI, machine learning, and data-oriented work. "
                 f"What makes this opportunity especially appealing is the chance to contribute with a practical mindset, strong adaptability, and a profile that bridges engineering execution with automation and AI evolution.\n\n"
                 f"Thank you for your consideration.\n\n"

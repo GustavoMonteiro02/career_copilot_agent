@@ -34,11 +34,6 @@ class ProfileRepository:
         self.observability_path = self.user_dir / 'observability.json'
         self.audit_log_path = self.user_dir / 'audit_log.json'
 
-<<<<<<< HEAD
-        seed_profile = self._load_json(SEED_DIR / 'profile.json', default=self._default_seed_profile())
-        self._base_profile = self._blank_profile_template(seed_profile)
-        self._seed_chunks = []
-=======
         seed_profile = self._load_json(SEED_DIR / 'profile.json')
         seed_chunks = self._load_json(SEED_DIR / 'source_chunks.json')
         settings = get_settings()
@@ -48,7 +43,6 @@ class ProfileRepository:
         self.use_seed_data = self.user_id == default_user_slug or str((user_record or {}).get('role') or '') == 'owner'
         self._base_profile = seed_profile if self.use_seed_data else self._blank_profile_template(seed_profile)
         self._seed_chunks = seed_chunks if self.use_seed_data else []
->>>>>>> origin/Custumize-Prompt_pages
         self._overrides = self._load_json(self.overrides_path, default={})
         self._runtime_chunks = self._load_json(self.user_chunks_path, default=[])
         self._drafts = self._load_json(self.drafts_path, default=[])
@@ -110,55 +104,6 @@ class ProfileRepository:
         }
 
 
-<<<<<<< HEAD
-    def _default_seed_profile(self) -> dict[str, Any]:
-        return {
-            'profile_core': {
-                'full_name': '',
-                'location': '',
-                'default_language': 'en',
-                'language_preference_rule': 'Ask the user which language to use, but default to English for most career outputs.',
-                'headline_options': ['Automation Engineer', 'AI Engineer'],
-                'target_roles': ['Automation Engineer', 'AI Engineer'],
-                'markets': ['anywhere'],
-                'work_models': ['remote', 'hybrid', 'onsite'],
-                'salary_strategy': 'Ask the company to share the compensation range first and adapt the answer to role scope and responsibilities.',
-                'summary': 'This workspace has not been configured yet. Upload your CV, project notes, recruiter threads, and job descriptions first.',
-                'contact': {'email': '', 'phone': '', 'linkedin': '', 'github': ''},
-                'languages': [],
-            },
-            'communication_rules': {
-                'tone': ['warm', 'human', 'respectful'],
-                'style': ['concise', 'personalized', 'professional but natural'],
-                'must_not': ['invent facts', 'assume missing details', 'send messages automatically without approval'],
-                'approval_required': True,
-                'include_rationale': True,
-                'include_sources': True,
-                'salary_assertiveness_allowed': True,
-                'certification_usage_rule': 'Mention certifications only when relevant to the role or to show sustained learning and commitment.',
-            },
-            'job_fit_preferences': {
-                'positive_signals': ['good culture', 'transparency', 'respect', 'empathy', 'organization', 'technology alignment', 'salary fit', 'career progression', 'growth'],
-                'negative_signals': ['disorganization', 'poor culture', 'lack of empathy', 'lack of respect', 'unclear expectations'],
-                'weights': {
-                    'role_and_technology_alignment': 30,
-                    'seniority_alignment': 15,
-                    'culture_and_organization': 20,
-                    'work_model_and_location': 10,
-                    'salary_transparency': 10,
-                    'growth_potential': 10,
-                    'red_flags_penalty': 5,
-                },
-            },
-            'learning_style': {
-                'preferred_order': ['big_picture', 'examples', 'theory', 'step_by_step', 'analogies', 'qa_scenarios'],
-                'quiz_only_when_requested': True,
-                'notes': 'Prefers big picture first, then examples, then theory, then step-by-step explanations, analogies, and Q&A scenarios.',
-            },
-        }
-
-=======
->>>>>>> origin/Custumize-Prompt_pages
     def _blank_profile_template(self, seed_profile: dict[str, Any]) -> dict[str, Any]:
         full_name = self.user_id.replace('-', ' ').title()
         profile_core = dict(seed_profile.get('profile_core', {}))
@@ -171,11 +116,6 @@ class ProfileRepository:
             'work_models': ['remote', 'hybrid', 'onsite'],
             'salary_strategy': 'Ask the company to share the compensation range first and adapt the answer to role scope and responsibilities.',
             'summary': 'This workspace has not been fully configured yet. Ingest your CV, project notes, and job history, then customize your profile.',
-<<<<<<< HEAD
-            'contact': {'email': '', 'phone': '', 'linkedin': '', 'github': ''},
-            'languages': [],
-=======
->>>>>>> origin/Custumize-Prompt_pages
         })
         return {
             'profile_core': profile_core,

@@ -9,12 +9,9 @@ class RecruiterReplyRequest(BaseModel):
     profile_mode: str = 'Senior RPA Engineer'
     company: str | None = None
     job_title: str | None = None
-<<<<<<< HEAD
-=======
     tone: str | None = None
     application_type: str | None = None
     key_points: str | None = None
->>>>>>> origin/Custumize-Prompt_pages
     template_draft: str | None = None
 
 

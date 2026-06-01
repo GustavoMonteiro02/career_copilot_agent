@@ -1,29 +1,5 @@
 # Career Copilot Agent
 
-<<<<<<< HEAD
-A portfolio-style personal AI career copilot for Gustavo Monteiro, now upgraded with real browser authentication: users sign up first, then log in, and the app stores their own workspace data under a separate runtime area.
-
-## What this version includes
-
-- FastAPI backend
-- built-in frontend at `/app`
-- sign-up + login auth flow with HTTP-only session cookies
-- auth enabled by default
-- first registered user becomes the `owner`; later users default to `user`
-- optional service/admin bearer tokens still supported
-- job-fit analysis with weighted score breakdown
-- recruiter reply and cover letter drafting with evidence and pending approval state
-- study/explanation mode
-- Pinecone-ready retrieval with local keyword fallback
-- Gemini/OpenAI/Groq-ready LLM abstraction
-- runtime knowledge ingestion from pasted text or uploaded files
-- draft approval workflow
-- reusable templates and presets
-- observability dashboard with recent traces, audit events, and entity counts
-- multi-user runtime storage via per-user workspaces
-- production-oriented middleware: CORS, trusted hosts, gzip, upload size limits, security headers, readiness checks
-- Docker and docker-compose support
-=======
 A sophisticated, production-ready personal AI career copilot for Gustavo Monteiro. Combines structured profile data, retrieval-grounded LLM generation, human-in-the-loop draft approval, and multi-user workspace isolation.
 
 ## Core Features
@@ -56,7 +32,6 @@ A sophisticated, production-ready personal AI career copilot for Gustavo Monteir
 - **Observability** — Trace IDs, audit logs, request metrics, and admin dashboard
 - **Production middleware** — CORS, CSP headers, gzip, upload limits, security headers, readiness checks
 - **Docker support** — Dev bind-mount with auto-reload; production-ready compose config
->>>>>>> origin/Custumize-Prompt_pages
 
 ## Authentication model
 
@@ -151,12 +126,6 @@ COOKIE_SECURE=true
 docker compose up --build
 ```
 
-<<<<<<< HEAD
-## Useful endpoints
-
-- `GET /health/live`
-- `GET /health/ready`
-=======
 ## Key Endpoints
 
 ### Health & Status
@@ -265,7 +234,6 @@ tests/
 6. **Rich Metadata** — All ingested documents carry metadata (source, type, tags, language, verified status) enabling smart retrieval and future filtering
 
 7. **Observability Built-In** — Trace IDs, structured audit events, and performance metrics available from the start for production monitoring and compliance
->>>>>>> origin/Custumize-Prompt_pages
 - `GET /auth/me`
 - `POST /auth/signup`
 - `POST /auth/login`

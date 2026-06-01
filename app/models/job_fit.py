@@ -7,11 +7,8 @@ class JobFitRequest(BaseModel):
     job_title: str
     company: str | None = None
     description: str = Field(min_length=20)
-<<<<<<< HEAD
-=======
     focus_area: str | None = None
     desired_outcome: str | None = None
->>>>>>> origin/Custumize-Prompt_pages
     language: str = 'en'
     profile_mode: str = 'Senior RPA Engineer'
 

@@ -60,16 +60,10 @@ class JobFitScoringService:
                 return mode
         return {'key': profile_mode, 'name': profile_mode, 'headline': profile_mode, 'summary_focus': '', 'priority_skills': []}
 
-<<<<<<< HEAD
-    def analyze(self, job_title: str, description: str, profile_mode: str) -> JobFitScoreBreakdown:
-        mode = self._resolve_profile_mode(profile_mode)
-        text = f"{job_title} {description} {' '.join(mode.get('priority_skills', []))}".lower()
-=======
     def analyze(self, job_title: str, description: str, profile_mode: str, focus_area: str | None = None, desired_outcome: str | None = None) -> JobFitScoreBreakdown:
         mode = self._resolve_profile_mode(profile_mode)
         extra_context = ' '.join([focus_area or '', desired_outcome or '']).strip()
         text = f"{job_title} {description} {extra_context} {' '.join(mode.get('priority_skills', []))}".lower()
->>>>>>> origin/Custumize-Prompt_pages
         matched_skills = [skill for skill in self.all_skills if skill.lower() in text]
 
         role_hits = self._contains_any(text, ['rpa', 'automation', 'uipath', 'ai engineer', 'machine learning', 'llm', 'python', 'agent'])
@@ -140,8 +134,6 @@ class JobFitScoringService:
         matched_experiences = self._match_profile_items(text, self.profile.get('experiences', []))
         matched_projects = self._match_profile_items(text, self.profile.get('projects', []))
 
-<<<<<<< HEAD
-=======
         matched_context: list[str] = []
         if matched_experiences:
             matched_context.append(f"experience in {', '.join(matched_experiences[:2])}")
@@ -149,20 +141,10 @@ class JobFitScoringService:
             matched_context.append(f"projects like {', '.join(matched_projects[:2])}")
         context_summary = '; '.join(matched_context) if matched_context else 'no highly specific experience or project matches were found yet'
 
->>>>>>> origin/Custumize-Prompt_pages
         evidence_points = len(matched_skills[:8]) + len(matched_experiences) + len(matched_projects)
         confidence = 'high' if evidence_points >= 8 else 'medium' if evidence_points >= 4 else 'low'
 
         recruiter_angle = (
-<<<<<<< HEAD
-            f"Position the profile around {mode.get('headline') or mode.get('name')} and practical delivery across automation, AI, and software engineering breadth, "
-            'then ask for salary range, delivery expectations, and team maturity details.'
-        )
-        rationale = (
-            f'Score reflects weighted alignment across role and technology, seniority, culture, work model clarity, salary transparency, and growth potential, '
-            f'with penalties for red flags. Confidence is {confidence} because the match evidence currently includes {len(matched_skills)} direct skill hits, '
-            f'{len(matched_experiences)} relevant experience matches, and {len(matched_projects)} project matches.'
-=======
             f"Position the profile around {mode.get('headline') or mode.get('name')} with practical delivery across automation, AI, and software engineering breadth. "
             f"Highlight {context_summary}. Then ask for salary range, delivery expectations, and team maturity details."
         )
@@ -171,7 +153,6 @@ class JobFitScoringService:
             f'with penalties for red flags. Confidence is {confidence} because the match evidence includes {len(matched_skills)} direct skill hits, '
             f'{len(matched_experiences)} relevant experience matches, and {len(matched_projects)} project matches. '
             f'{"Top matches: " + context_summary + "." if matched_context else "No highly specific experience or project matches were found, so the recommendation stays conservative."}'
->>>>>>> origin/Custumize-Prompt_pages
         )
 
         return JobFitScoreBreakdown(
